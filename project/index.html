@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>la sombra en el sendero — Direcciones de portada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --serif:"Spectral",Georgia,serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --bg:#15110e;--panel:#1d1813;--line:rgba(236,227,214,.14);
+    --ink:#ece3d6;--ink-dim:#a3978a;--accent:#c98a4e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:var(--serif);background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--accent);color:var(--bg);}
+  .wrap{max-width:1280px;margin:0 auto;padding:clamp(40px,7vw,84px) clamp(20px,4vw,48px) 120px;}
+
+  header.intro{border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:48px;}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;}
+  h1{font-weight:300;font-size:clamp(34px,5.4vw,62px);line-height:1.05;letter-spacing:-.01em;
+    max-width:20ch;margin-bottom:22px;}
+  h1 em{font-style:italic;color:var(--accent);}
+  .intro p{max-width:62ch;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:var(--ink-dim);}
+  .intro p + p{margin-top:12px;}
+  .sys{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-dim);
+    border:1px solid var(--line);border-radius:999px;padding:7px 13px;}
+  .chip b{color:var(--ink);font-weight:700;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  @media(max-width:980px){.grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    display:flex;flex-direction:column;transition:border-color .3s,transform .3s;}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-3px);}
+  .thumb{position:relative;aspect-ratio:16/11;overflow:hidden;border-bottom:1px solid var(--line);
+    background:#0e0b09;}
+  .thumb iframe{position:absolute;top:0;left:0;width:1440px;height:990px;border:0;
+    transform-origin:top left;pointer-events:none;}
+  .thumb a.cover{position:absolute;inset:0;z-index:2;display:block;}
+  .badge{position:absolute;top:12px;left:12px;z-index:3;font-family:var(--mono);font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    background:rgba(15,11,9,.7);backdrop-filter:blur(4px);padding:6px 11px;border-radius:999px;
+    border:1px solid var(--line);}
+  .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .body h2{font-weight:400;font-size:23px;letter-spacing:-.01em;}
+  .body h2 em{font-style:italic;color:var(--accent);}
+  .body .desc{font-size:14.5px;line-height:1.55;color:var(--ink-dim);}
+  .body ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:2px;}
+  .body li{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink-dim);
+    padding-left:16px;position:relative;line-height:1.4;}
+  .body li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+  .open{margin-top:auto;display:inline-flex;align-items:center;justify-content:space-between;
+    gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:5px;
+    padding:13px 16px;transition:background .3s,color .3s;}
+  .open:hover{background:var(--ink);color:var(--bg);}
+  .open .ar{transition:transform .3s;}
+  .open:hover .ar{transform:translateX(3px);}
+
+  footer{margin-top:54px;padding-top:30px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-dim);line-height:1.7;}
+  footer b{color:var(--ink);}
+
+  [data-en]{display:none !important;}
+  [lang-en] [data-es]{display:none !important;}
+  [lang-en] [data-en]{display:revert !important;}
+  .langbtn{font-family:var(--mono);font-size:12px;color:var(--ink-dim);background:none;border:1px solid var(--line);
+    border-radius:5px;padding:8px 12px;cursor:pointer;letter-spacing:.1em;}
+  .langbtn .on{color:var(--accent);}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px;}
+  .topbar .b{font-style:italic;font-size:18px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="b">la sombra en el sendero</span>
+      <button class="langbtn" id="lang"><span class="on">ES</span> / <span>EN</span></button>
+    </div>
+
+    <header class="intro">
+      <div class="tag"><span data-es>Exploración de portada · 3 direcciones</span><span data-en>Homepage exploration · 3 directions</span></div>
+      <h1><span data-es>Tres formas de <em>abrir el viaje</em></span><span data-en>Three ways to <em>open the journey</em></span></h1>
+      <p>
+        <span data-es>Una caminata de frontera a frontera: México → Canadá, CDT + PCT. Cada portada usa el mismo gancho — <b style="color:var(--ink)">la paleta cambia con el entorno</b>, del desierto cálido al bosque y a la alta montaña, conforme avanzas con el scroll. Elige la que más te tire y la convierto en el sitio completo (blog, mapa, sobre mí, estadísticas, contacto).</span>
+        <span data-en>A border-to-border walk: Mexico → Canada, CDT + PCT. Every homepage shares the same hook — <b style="color:var(--ink)">the palette shifts with the land</b>, from warm desert to forest to high country, as you scroll. Pick the one that pulls you in and I'll build it into the full site (journal, map, about, stats, contact).</span>
+      </p>
+      <div class="sys">
+        <span class="chip" data-es><b>Bilingüe</b> ES / EN</span><span class="chip" data-en><b>Bilingual</b> ES / EN</span>
+        <span class="chip" data-es>Fotos: <b>placeholders</b> por ahora</span><span class="chip" data-en>Photos: <b>placeholders</b> for now</span>
+        <span class="chip" data-es>Scroll <b>cinematográfico</b> + parallax</span><span class="chip" data-en><b>Cinematic</b> scroll + parallax</span>
+        <span class="chip"><b>5 000 km</b> · CDT + PCT</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 1 -->
+      <article class="card">
+        <div class="thumb">
+          <span class="badge">01</span>
+          <iframe src="direcciones/01-epica.html" scrolling="no" tabindex="-1" title="Épica"></iframe>
+          <a class="cover" href="direcciones/01-epica.html"></a>
+        </div>
+        <div class="body">
+          <h2><span data-es>Épica / <em>cinematográfica</em></span><span data-en>Epic / <em>cinematic</em></span></h2>
+          <p class="desc"><span data-es>Paisaje a pantalla completa por capas. El sol baja, la sombra se alarga, el mundo se transforma de desierto a nieve. Te clava a la pantalla.</span><span data-en>Full-bleed layered landscape. The sun drops, the shadow grows, the world morphs from desert to snow. It glues you to the screen.</span></p>
+          <ul>
+            <li data-es>Parallax de montañas en 4 capas</li><li data-en>4-layer mountain parallax</li>
+            <li data-es>Cormorant Garamond · grande y poética</li><li data-en>Cormorant Garamond · big and poetic</li>
+            <li data-es>La más inmersiva y emocional</li><li data-en>The most immersive and emotional</li>
+          </ul>
+          <a class="open" href="direcciones/01-epica.html"><span data-es>Abrir a pantalla completa</span><span data-en>Open full screen</span><span class="ar">→</span></a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card">
+        <div class="thumb">
+          <span class="badge">02</span>
+          <iframe src="direcciones/02-editorial.html" scrolling="no" tabindex="-1" title="Editorial"></iframe>
+          <a class="cover" href="direcciones/02-editorial.html"></a>
+        </div>
+        <div class="body">
+          <h2><span data-es>Editorial / <em>cartográfica</em></span><span data-en>Editorial / <em>cartographic</em></span></h2>
+          <p class="desc"><span data-es>Diario de campo con alma de revista. Un raíl lateral dibuja el sendero México→Canadá y avanza contigo; el color de cada tramo tiñe la página.</span><span data-en>Field journal with the soul of a magazine. A side rail draws the Mexico→Canada trail and advances with you; each stretch tints the page.</span></p>
+          <ul>
+            <li data-es>Mapa-raíl que sigue tu avance</li><li data-en>Map-rail that follows your progress</li>
+            <li data-es>Spectral · textura topográfica</li><li data-en>Spectral · topographic texture</li>
+            <li data-es>La mejor para texto largo + fotos</li><li data-en>Best for long-form text + photos</li>
+          </ul>
+          <a class="open" href="direcciones/02-editorial.html"><span data-es>Abrir a pantalla completa</span><span data-en>Open full screen</span><span class="ar">→</span></a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card">
+        <div class="thumb">
+          <span class="badge">03</span>
+          <iframe src="direcciones/03-intima.html" scrolling="no" tabindex="-1" title="Íntima"></iframe>
+          <a class="cover" href="direcciones/03-intima.html"></a>
+        </div>
+        <div class="body">
+          <h2><span data-es>Íntima / <em>tipográfica</em></span><span data-en>Intimate / <em>typographic</em></span></h2>
+          <p class="desc"><span data-es>Mucho aire, una frase que pega, y un HUD de datos en monoespaciada — coordenadas, día, kilómetros — como el panel de un explorador. Quieta y elegante.</span><span data-en>Lots of air, one line that lands, and a mono data HUD — coordinates, day, kilometers — like an explorer's panel. Quiet and elegant.</span></p>
+          <ul>
+            <li data-es>HUD vivo: coordenadas + km + día</li><li data-en>Live HUD: coordinates + km + day</li>
+            <li data-es>Newsreader · la línea-sendero central</li><li data-en>Newsreader · central trail-spine</li>
+            <li data-es>La más minimalista y de galería</li><li data-en>The most minimal and gallery-like</li>
+          </ul>
+          <a class="open" href="direcciones/03-intima.html"><span data-es>Abrir a pantalla completa</span><span data-en>Open full screen</span><span class="ar">→</span></a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <p><span data-es><b>Cómo leerlo:</b> abre cada una a pantalla completa y haz scroll despacio para ver el cambio de paleta y el parallax. El botón ES/EN cambia el idioma en todas.</span><span data-en><b>How to read it:</b> open each full screen and scroll slowly to see the palette shift and parallax. The ES/EN button switches language everywhere.</span></p>
+      <p style="margin-top:8px"><span data-es>Dime cuál te gusta (o qué mezclar de cada una) y construyo el sitio completo: portada + diario (blog), mapa del recorrido, sobre mí, estadísticas y contacto.</span><span data-en>Tell me which one you like (or what to mix) and I'll build the full site: homepage + journal (blog), route map, about, stats and contact.</span></p>
+    </footer>
+  </div>
+
+<script>
+  /* scale thumbnails to fit their frame */
+  function fit(){
+    document.querySelectorAll('.thumb').forEach(t=>{
+      const f=t.querySelector('iframe');
+      const s=t.clientWidth/1440;
+      f.style.transform='scale('+s+')';
+    });
+  }
+  window.addEventListener('resize',fit);fit();
+  setTimeout(fit,300);
+
+  /* language */
+  const langBtn=document.getElementById('lang');
+  const ls=langBtn.querySelectorAll('span');
+  function setLang(l){
+    document.documentElement.lang=l;
+    if(l==='en'){document.body.setAttribute('lang-en','');ls[0].classList.remove('on');ls[1].classList.add('on');}
+    else{document.body.removeAttribute('lang-en');ls[0].classList.add('on');ls[1].classList.remove('on');}
+    localStorage.setItem('lse_lang',l);fit();
+  }
+  langBtn.addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'es':'en'));
+  setLang(localStorage.getItem('lse_lang')||'es');
+</script>
+</body>
+</html>

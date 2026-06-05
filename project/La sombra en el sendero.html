@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>la sombra en el sendero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <a href="#top" class="brand">la sombra <b>en el sendero</b></a>
+    <nav class="nav">
+      <a href="#diario">Diario</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#sobre"><span data-es>Sobre mí</span><span data-en>About</span></a>
+      <a href="#stats"><span data-es>Cifras</span><span data-en>Stats</span></a>
+      <a href="#contacto" class="navcta"><span data-es>Apoyar</span><span data-en>Support</span></a>
+      <button class="lang" id="lang"><span class="on">ES</span><span>/</span><span>EN</span></button>
+    </nav>
+  </header>
+
+  <!-- ============ FULL-BLEED ATMOSPHERE (unified background) ============ -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmo-ridges">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path id="ridge" d="M0,400 L1440,400 Z"/>
+      </svg>
+    </div>
+    <div class="atmo-stars"></div>
+    <div class="atmo-clouds"></div>
+    <div class="atmo-orb"></div>
+    <div class="atmo-rain"></div>
+    <div class="atmo-snow"></div>
+  </div>
+
+  <!-- ============ TRAIL + WALKER (left margin, over the sky) ============ -->
+  <div class="trail-layer" aria-hidden="true">
+    <svg class="rail-svg" viewBox="0 0 200 1000" preserveAspectRatio="none">
+      <path class="road" id="railRoad" d="M100,128 C28,232 30,348 108,430 C178,505 184,650 96,740 C40,802 56,902 100,958"/>
+      <path class="road-done" id="railRoadDone" d="M100,128 C28,232 30,348 108,430 C178,505 184,650 96,740 C40,802 56,902 100,958"/>
+    </svg>
+    <div class="rail-nodes"></div>
+    <div class="walker"></div>
+  </div>
+  <div class="mobar"><i></i></div>
+
+  <!-- ============ JOURNEY (hero + chapters) ============ -->
+  <div class="journey" id="top">
+    <div class="pad">
+
+      <!-- MASTHEAD -->
+      <section class="masthead" data-screen-label="Portada">
+        <div class="dateline">
+          <span><b data-es>Cuaderno de ruta</b><b data-en>Field notebook</b></span>
+          <span data-es>Vol. I · Frontera Sur → Frontera Norte</span>
+          <span data-en>Vol. I · South Border → North Border</span>
+          <span>5 000 km · CDT + PCT</span>
+        </div>
+        <div class="hero-mid">
+          <div class="eyebrow"><span data-es>Un diario de travesía</span><span data-en>A thru-hike journal</span> — 31.3°N → 48.9°N</div>
+          <h1 class="title"><span data-es>la sombra<br><em>en el sendero</em></span><span data-en>the shadow<br><em>on the trail</em></span></h1>
+          <p class="lede">
+            <span data-es>Caminé desde el desierto de México hasta la nieve de Canadá siguiendo una sola línea sobre el mapa. A la derecha, las palabras; a la izquierda, el cielo cambiando contigo — del sol a la lluvia, de la lluvia a la noche.</span>
+            <span data-en>I walked from the deserts of Mexico to the snow of Canada following a single line on the map. On the right, the words; on the left, the sky changing with you — from sun to rain, from rain to night.</span>
+            <span class="alt" data-es>Arrastra el punto del cielo, o simplemente baja.</span>
+            <span class="alt" data-en>Drag the dot on the sky, or just scroll down.</span>
+          </p>
+        </div>
+        <div class="scrolltag"><span data-es>Empieza la línea</span><span data-en>Begin the line</span><span class="ln"></span><span>31.3°N</span></div>
+      </section>
+
+      <!-- CH 1 — DESERT -->
+      <section class="chapter" data-screen-label="Capítulo Desierto">
+        <div class="meta"><span>01 — <span data-es>El desierto</span><span data-en>The desert</span></span><span class="co">New Mexico · mi 0–700</span></div>
+        <h2><span data-es>Donde el calor <em>borra el reloj</em></span><span data-en>Where the heat <em>erases the clock</em></span></h2>
+        <div class="body">
+          <p><span data-es>El comienzo es polvo y luz. Caminas porque amanece y paras porque anochece. El cuerpo aprende a medir el día en sombras y en litros de agua, no en horas.</span><span data-en>The beginning is dust and light. You walk because the sun rises and stop because it sets. The body learns to measure the day in shadows and liters of water, not in hours.</span></p>
+          <p><span data-es>El sol está alto y todo es del color de la arena. La sombra, la mía, es lo único que se mueve a mi ritmo.</span><span data-en>The sun is high and everything is the color of sand. The shadow, mine, is the only thing that moves at my pace.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — amanecer en el desierto, primeros kilómetros ]</span><span data-en>[ photo — desert sunrise, first miles ]</span></div>
+      </section>
+
+      <!-- CH 2 — FOREST / RAIN -->
+      <section class="chapter" data-screen-label="Capítulo Bosque">
+        <div class="meta"><span>02 — <span data-es>El bosque</span><span data-en>The forest</span></span><span class="co">Colorado · mi 700–1900</span></div>
+        <h2><span data-es>El verde llega <em>con la lluvia</em></span><span data-en>The green arrives <em>with the rain</em></span></h2>
+        <div class="body">
+          <p><span data-es>Luego los árboles, y con ellos el agua. El sol se esconde tras las nubes y por primera vez en semanas tengo frío. Días enteros sin cruzar una palabra con nadie.</span><span data-en>Then the trees, and with them the water. The sun hides behind clouds and for the first time in weeks I'm cold. Whole days without a single word to anyone.</span></p>
+          <p><span data-es>Aquí el sendero deja de ser una ruta y se vuelve una compañía. Llueve, y no me importa.</span><span data-en>Here the trail stops being a route and becomes company. It rains, and I don't mind.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — bosque de coníferas bajo la lluvia ]</span><span data-en>[ photo — conifer forest in the rain ]</span></div>
+      </section>
+
+      <!-- CH 3 — MOUNTAIN / NIGHT / SNOW -->
+      <section class="chapter" data-screen-label="Capítulo Montaña">
+        <div class="meta"><span>03 — <span data-es>La alta montaña</span><span data-en>The high country</span></span><span class="co">Montana · mi 1900–3100</span></div>
+        <h2><span data-es>Cae la noche, <em>y luego la nieve</em></span><span data-en>Night falls, <em>and then the snow</em></span></h2>
+        <div class="body">
+          <p><span data-es>Al norte el aire se vuelve fino y la luz, mineral. Oscurece antes y la nieve aparece donde no debería. Camino las últimas horas bajo las estrellas.</span><span data-en>Up north the air thins and the light turns mineral. It gets dark sooner and snow shows up where it shouldn't. I walk the final hours under the stars.</span></p>
+          <p><span data-es>Canadá no es una meta: es el lugar donde por fin entiendo por qué empecé. La sombra ya no está — me la ha tragado la noche.</span><span data-en>Canada isn't a finish line: it's where I finally understand why I started. The shadow is gone now — the night has swallowed it.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — paso de montaña al anochecer, primera nieve ]</span><span data-en>[ photo — mountain pass at dusk, first snow ]</span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============ POST-JOURNEY (night) ============ -->
+  <main>
+
+    <!-- DIARIO / BLOG -->
+    <section class="section pad" id="diario" data-screen-label="Diario / Blog">
+      <div class="section-head">
+        <div>
+          <div class="k"><span data-es>El diario</span><span data-en>The journal</span></div>
+          <h2><span data-es>Todas las <em>entradas</em></span><span data-en>Every <em>entry</em></span></h2>
+        </div>
+        <div class="note"><span data-es>Texto largo, fotos intercaladas. Una entrada por tramo del camino.</span><span data-en>Long-form writing, photos in between. One entry per stretch of trail.</span></div>
+      </div>
+
+      <div class="grid3">
+        <!-- post -->
+        <a class="post" href="diario/seccion-1-frontera-mexico-a-lordsburg.html" style="--zone:#b06a32" data-screen-label="Entrada">
+          <div class="img" style="padding:0">
+            <span class="zone"><span data-es>Desierto</span><span data-en>Desert</span></span>
+            <img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.31-2.jpeg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          </div>
+          <div class="pbody">
+            <div class="pmeta"><span>03 JUN · 4 DÍAS</span><span>85,5 mi</span></div>
+            <h3><span data-es>Sección 1 · Frontera de México a Lordsburg</span><span data-en>Section 1 · Mexican border to Lordsburg</span></h3>
+            <p class="ex"><span data-es>Cuatro días de polvo, luz y serpientes de cascabel. No hay sombra que comprar: así de duro es empezar.</span><span data-en>Four days of dust, light and rattlesnakes. There's no shade for sale: that's how hard it is to start.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+
+        <a class="post" href="#" style="--zone:#c08552" data-screen-label="Entrada">
+          <div class="img"><span class="zone"><span data-es>Desierto</span><span data-en>Desert</span></span><span class="ph" data-es>[ foto de portada ]</span><span class="ph" data-en>[ cover photo ]</span></div>
+          <div class="pbody">
+            <div class="pmeta"><span>11 ABR · DÍA 017</span><span>mi 248</span></div>
+            <h3><span data-es>La gente que aparece en mitad de la nada</span><span data-en>The people who appear in the middle of nowhere</span></h3>
+            <p class="ex"><span data-es>Una nevera con refrescos a 40 km del pueblo más cercano. Quién la llena, y por qué.</span><span data-en>A cooler full of sodas 40 km from the nearest town. Who fills it, and why.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+
+        <a class="post" href="#" style="--zone:#5d7d40" data-screen-label="Entrada">
+          <div class="img"><span class="zone"><span data-es>Bosque</span><span data-en>Forest</span></span><span class="ph" data-es>[ foto de portada ]</span><span class="ph" data-en>[ cover photo ]</span></div>
+          <div class="pbody">
+            <div class="pmeta"><span>29 MAY · DÍA 058</span><span>mi 902</span></div>
+            <h3><span data-es>Tres días sin hablar con nadie</span><span data-en>Three days without speaking to anyone</span></h3>
+            <p class="ex"><span data-es>El silencio no está vacío. Se llena de cosas que llevabas años sin escuchar.</span><span data-en>Silence isn't empty. It fills with things you hadn't heard in years.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+
+        <a class="post" href="#" style="--zone:#6b8a4a" data-screen-label="Entrada">
+          <div class="img"><span class="zone"><span data-es>Bosque</span><span data-en>Forest</span></span><span class="ph" data-es>[ foto de portada ]</span><span class="ph" data-en>[ cover photo ]</span></div>
+          <div class="pbody">
+            <div class="pmeta"><span>14 JUN · DÍA 074</span><span>mi 1190</span></div>
+            <h3><span data-es>Aprender a caminar bajo la lluvia</span><span data-en>Learning to walk in the rain</span></h3>
+            <p class="ex"><span data-es>El primer día la odias. El tercero ya forma parte de ti, como el barro en las botas.</span><span data-en>The first day you hate it. By the third it's part of you, like the mud on your boots.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+
+        <a class="post" href="#" style="--zone:#4f7286" data-screen-label="Entrada">
+          <div class="img"><span class="zone"><span data-es>Montaña</span><span data-en>Mountains</span></span><span class="ph" data-es>[ foto de portada ]</span><span class="ph" data-en>[ cover photo ]</span></div>
+          <div class="pbody">
+            <div class="pmeta"><span>02 AGO · DÍA 123</span><span>mi 2410</span></div>
+            <h3><span data-es>La primera nieve de agosto</span><span data-en>August's first snow</span></h3>
+            <p class="ex"><span data-es>Nadie te avisa de que el verano se acaba a 3 000 metros. La montaña tiene su propio calendario.</span><span data-en>Nobody warns you that summer ends at 3,000 meters. The mountain keeps its own calendar.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+
+        <a class="post" href="#" style="--zone:#7eb2d2" data-screen-label="Entrada">
+          <div class="img"><span class="zone"><span data-es>Montaña</span><span data-en>Mountains</span></span><span class="ph" data-es>[ foto de portada ]</span><span class="ph" data-en>[ cover photo ]</span></div>
+          <div class="pbody">
+            <div class="pmeta"><span>21 AGO · DÍA 142</span><span>mi 2980</span></div>
+            <h3><span data-es>El monolito de la frontera</span><span data-en>The border monument</span></h3>
+            <p class="ex"><span data-es>Tocas la madera, miras hacia atrás y no encuentras a quien eras al empezar.</span><span data-en>You touch the wood, look back, and can't find the person you were at the start.</span></p>
+            <span class="read"><span data-es>Leer</span><span data-en>Read</span><span class="ar">→</span></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="morebar"><a class="btn" href="#"><span data-es>Ver todas las entradas</span><span data-en>See all entries</span></a></div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="section pad" id="mapa" data-screen-label="Mapa">
+      <div class="section-head">
+        <div>
+          <div class="k"><span data-es>El recorrido</span><span data-en>The route</span></div>
+          <h2><span data-es>Una línea de <em>frontera a frontera</em></span><span data-en>A line from <em>border to border</em></span></h2>
+        </div>
+        <div class="note"><span data-es>Esquema del trazado. El mapa interactivo real irá aquí.</span><span data-en>Schematic of the route. The real interactive map will go here.</span></div>
+      </div>
+      <div class="mapwrap">
+        <div class="mapfig">
+          <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="cdtgrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#b06a32"/>
+                <stop offset="42%" stop-color="#5d7d40"/>
+                <stop offset="78%" stop-color="#4f7286"/>
+                <stop offset="100%" stop-color="#9cc6dd"/>
+              </linearGradient>
+            </defs>
+            <path id="usOutline" class="us" d="M96,116 L300,98 L520,92 L590,96 L606,128 L648,150 L686,126 L724,158 L770,150 L806,124 L852,118 L828,152 L842,200 L852,250 L866,298 L884,344 L900,392 L918,452 L906,488 L886,432 L862,392 L808,402 L752,410 L722,430 L700,404 L648,432 L612,488 L560,470 L528,478 L470,452 L372,450 L300,452 L236,456 L196,430 L150,388 L134,332 L152,300 L120,252 L110,196 L96,150 Z"/>
+            <path id="cdtPath" class="cdt" stroke="url(#cdtgrad)" d="M430,458 C400,418 408,388 392,352 C378,322 388,300 378,270 C368,238 360,222 350,190 C342,158 336,126 330,100"/>
+            <circle class="endpt mx" cx="430" cy="458" r="7" fill="#b06a32"/>
+            <circle class="endpt ca" cx="330" cy="100" r="7" fill="#9cc6dd"/>
+            <g class="maplabels">
+              <text class="lmx" x="444" y="463">México · 31.3°N</text>
+              <text class="lca" x="344" y="104">Canadá · 48.9°N</text>
+            </g>
+          </svg>
+          <div class="legend">
+            <span><i style="background:#b06a32"></i><span data-es>Desierto</span><span data-en>Desert</span></span>
+            <span><i style="background:#5d7d40"></i><span data-es>Bosque · lluvia</span><span data-en>Forest · rain</span></span>
+            <span><i style="background:#7eb2d2"></i><span data-es>Montaña · nieve</span><span data-en>Mountains · snow</span></span>
+          </div>
+        </div>
+        <div class="mapinfo">
+          <h3><span data-es>CDT + PCT, de México a Canadá</span><span data-en>CDT + PCT, Mexico to Canada</span></h3>
+          <p><span data-es>El recorrido enlaza el Continental Divide Trail y el Pacific Crest Trail: dos líneas que cruzan los Estados Unidos de sur a norte, atravesando desierto, bosque y alta montaña.</span><span data-en>The route links the Continental Divide Trail and the Pacific Crest Trail: two lines that cross the United States south to north, through desert, forest and high country.</span></p>
+          <p><span data-es>Cada tramo cambia el paisaje, el clima y la luz — y este sitio cambia con ellos.</span><span data-en>Each stretch changes the landscape, the weather and the light — and this site changes with them.</span></p>
+          <div class="mapstats">
+            <div><div class="n">~5 000</div><div class="l">km</div></div>
+            <div><div class="n">~150</div><div class="l"><span data-es>días</span><span data-en>days</span></div></div>
+            <div><div class="n">2</div><div class="l"><span data-es>fronteras</span><span data-en>borders</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section pad" id="sobre" data-screen-label="Sobre mí">
+      <div class="section-head">
+        <div>
+          <div class="k"><span data-es>Sobre mí</span><span data-en>About</span></div>
+          <h2><span data-es>Por qué <em>camino</em></span><span data-en>Why I <em>walk</em></span></h2>
+        </div>
+      </div>
+      <div class="about">
+        <div class="portrait"><span data-es>[ retrato — tú en el sendero ]</span><span data-en>[ portrait — you on the trail ]</span></div>
+        <div class="txt">
+          <p><span data-es>No salí a buscar nada en concreto. Salí porque necesitaba caminar hasta quedarme sin equipaje — el de la espalda y el otro.</span><span data-en>I didn't set out looking for anything in particular. I set out because I needed to walk until I had no luggage left — the kind on your back, and the other kind.</span></p>
+          <p class="small"><span data-es>Este diario es lo que voy escribiendo por el camino: las reflexiones, la gente, el miedo y la calma. Lo escribo en español y en inglés porque el viaje se cuenta en los dos idiomas que llevo dentro.</span><span data-en>This journal is what I write along the way: the reflections, the people, the fear and the calm. I write it in Spanish and English because the journey is told in the two languages I carry inside.</span></p>
+          <div class="sign">— <span data-es>la sombra</span><span data-en>the shadow</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="section pad" id="stats" data-screen-label="Estadísticas">
+      <div class="section-head">
+        <div>
+          <div class="k"><span data-es>Las cifras</span><span data-en>The numbers</span></div>
+          <h2><span data-es>El viaje <em>en datos</em></span><span data-en>The journey <em>in data</em></span></h2>
+        </div>
+        <div class="note"><span data-es>Cifras de muestra — edítalas con tus datos reales.</span><span data-en>Sample figures — edit with your real data.</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">5 000<em>km</em></div><div class="l"><span data-es>Distancia</span><span data-en>Distance</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">150</div><div class="l"><span data-es>Días en ruta</span><span data-en>Days on trail</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">120 000<em>m</em></div><div class="l"><span data-es>Desnivel +</span><span data-en>Elevation gain</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">7</div><div class="l"><span data-es>Estados cruzados</span><span data-en>States crossed</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">4</div><div class="l"><span data-es>Pares de botas</span><span data-en>Pairs of boots</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">~3,3<em>M</em></div><div class="l"><span data-es>Pasos</span><span data-en>Steps</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">2</div><div class="l"><span data-es>Senderos · CDT+PCT</span><span data-en>Trails · CDT+PCT</span></div><div class="s edit"><span data-es>edítame</span><span data-en>edit me</span></div></div>
+        <div class="stat"><div class="n">1</div><div class="l"><span data-es>Sombra</span><span data-en>Shadow</span></div><div class="s edit"><span data-es>la tuya</span><span data-en>yours</span></div></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO / APOYAR -->
+    <section class="section pad" id="contacto" data-screen-label="Contacto / Apoyar">
+      <div class="support">
+        <div>
+          <div class="k" style="font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px"><span data-es>Acompáñame</span><span data-en>Come along</span></div>
+          <h2><span data-es>Sigue el viaje, <em>o ayúdalo a seguir</em></span><span data-en>Follow the journey, <em>or help it continue</em></span></h2>
+          <p><span data-es>Cada par de botas, cada noche a cubierto y cada litro de agua cuesta. Si algo de lo que escribo te acompaña, puedes acompañarme tú también.</span><span data-en>Every pair of boots, every night under a roof and every liter of water costs. If something I write keeps you company, you can keep me company too.</span></p>
+        </div>
+        <div class="links">
+          <a href="#"><span class="ll">Instagram</span><span class="lr">@lasombraenelsendero</span></a>
+          <a href="#"><span class="ll"><span data-es>Boletín</span><span data-en>Newsletter</span></span><span class="lr"><span data-es>cada semana</span><span data-en>weekly</span></span></a>
+          <a href="#"><span class="ll"><span data-es>Apoyar el viaje</span><span data-en>Support the walk</span></span><span class="lr">Ko-fi · PayPal</span></a>
+          <a href="#"><span class="ll"><span data-es>Escríbeme</span><span data-en>Write me</span></span><span class="lr">hola@…</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span class="b">la sombra en el sendero</span>
+    <span class="c">México → Canadá · CDT + PCT · 2026</span>
+  </footer>
+
+  <div class="toast"></div>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

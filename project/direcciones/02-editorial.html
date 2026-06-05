@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>la sombra en el sendero — Dirección 2: Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --serif:"Spectral",Georgia,serif;
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --paper:#efe9dc;
+    --paper-2:#e6dfcd;
+    --ink:#241f18;
+    --ink-2:#5c5446;
+    --accent:#b06a32;        /* shifts per section */
+    --line:rgba(36,31,24,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .9s ease;
+  }
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  /* topographic texture */
+  .topo{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='280'%3E%3Cg fill='none' stroke='%23241f18' stroke-width='1' opacity='0.13'%3E%3Cpath d='M-20,40 C80,10 160,70 260,40 C340,16 400,60 460,38'/%3E%3Cpath d='M-20,80 C80,52 170,108 260,80 C350,54 410,98 460,78'/%3E%3Cpath d='M-20,120 C90,96 160,150 260,122 C360,96 410,140 460,120'/%3E%3Cpath d='M-20,160 C80,140 170,190 260,162 C350,138 410,180 460,160'/%3E%3Cpath d='M-20,200 C90,178 160,230 260,202 C360,176 410,220 460,200'/%3E%3Cpath d='M-20,240 C80,220 170,268 260,242 C350,218 410,258 460,240'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* top bar */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,4vw,48px);
+    border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--paper) 82%,transparent);
+    backdrop-filter:blur(8px);transition:background .9s;
+  }
+  .brand{font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;}
+  .brand b{font-style:normal;font-weight:600;}
+  .nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);}
+  .nav a{color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;font-weight:600;opacity:.7;transition:opacity .3s;}
+  .nav a:hover{opacity:1;}
+  .lang{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink);
+    border:1px solid var(--line);border-radius:3px;padding:6px 10px;cursor:pointer;
+    background:transparent;display:flex;gap:6px;}
+  .lang span{opacity:.4;}.lang span.on{opacity:1;color:var(--accent);}
+
+  /* hero masthead */
+  .masthead{
+    position:relative;z-index:10;min-height:100vh;
+    display:grid;grid-template-rows:auto 1fr auto;
+    padding:104px clamp(20px,4vw,48px) 40px;
+  }
+  .dateline{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-2);
+    border-top:1.5px solid var(--ink);padding-top:12px;
+  }
+  .dateline span b{color:var(--accent);}
+  .hero-center{display:flex;flex-direction:column;justify-content:center;}
+  .eyebrow{
+    font-family:var(--mono);font-size:clamp(11px,1.1vw,13px);letter-spacing:.3em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:24px;
+  }
+  h1.title{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(52px,11.5vw,168px);line-height:.9;letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  h1.title em{font-style:italic;font-weight:500;color:var(--accent);}
+  .lede{
+    margin-top:34px;max-width:54ch;column-gap:48px;
+    font-size:clamp(16px,1.5vw,20px);line-height:1.55;color:var(--ink-2);
+    font-family:var(--serif);font-weight:400;
+  }
+  .lede .alt{display:block;font-style:italic;opacity:.7;margin-top:10px;}
+  .scrolltag{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .scrolltag .ln{flex:1;height:1px;background:var(--line);}
+
+  /* the map + chapters split */
+  .reading{
+    position:relative;z-index:10;
+    display:grid;grid-template-columns:minmax(220px,300px) 1fr;
+    gap:clamp(24px,5vw,80px);
+    padding:0 clamp(20px,4vw,48px) 12vh;
+    max-width:1400px;margin:0 auto;
+  }
+  /* sticky trail map rail */
+  .rail{position:sticky;top:0;height:100vh;display:flex;align-items:center;}
+  .map{position:relative;width:100%;height:78vh;}
+  .map svg{width:100%;height:100%;overflow:visible;}
+  .map .road{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;}
+  .map .road-done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;
+    transition:stroke .8s;}
+  .marker{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--accent);transform:translate(-50%,-50%);
+    box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent);transition:border-color .8s;}
+  .nodes{position:absolute;inset:0;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-2);}
+  .node{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:8px;left:calc(50% + 18px);}
+  .node .pt{position:absolute;left:-18px;width:7px;height:7px;border-radius:50%;background:var(--ink);transform:translate(-50%,0);}
+  .node b{color:var(--ink);font-weight:700;}
+  .railcap{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--mono);
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);}
+  .railcap.top{top:-26px;}.railcap.bot{bottom:-26px;}
+
+  /* chapters */
+  .chapters{padding-top:8vh;}
+  .chap{min-height:84vh;display:flex;flex-direction:column;justify-content:center;
+    border-top:1px solid var(--line);padding:48px 0;}
+  .chap:first-child{border-top:none;}
+  .chap .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;}
+  .chap .meta .co{color:var(--ink-2);}
+  .chap h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,58px);
+    line-height:1.04;margin-bottom:20px;text-wrap:balance;}
+  .chap h2 em{font-style:italic;color:var(--accent);}
+  .chap .body{max-width:56ch;column-gap:40px;font-size:clamp(15px,1.35vw,17.5px);
+    line-height:1.62;color:var(--ink-2);}
+  .chap .body p + p{margin-top:13px;}
+  /* photo placeholder */
+  .plate{margin:26px 0 4px;aspect-ratio:16/10;border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(135deg,transparent 0 11px,color-mix(in srgb,var(--accent) 12%,transparent) 11px 12px),
+      var(--paper-2);
+    display:flex;align-items:flex-end;padding:14px;}
+  .plate span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-2);
+    background:var(--paper);padding:4px 9px;border:1px solid var(--line);}
+
+  /* closing */
+  .closing{position:relative;z-index:10;text-align:center;padding:14vh 24px 18vh;
+    border-top:1.5px solid var(--ink);max-width:1400px;margin:0 auto;}
+  .closing h2{font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(28px,5vw,58px);max-width:18ch;margin:0 auto 30px;line-height:1.08;}
+  .enter{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--paper);background:var(--ink);text-decoration:none;padding:15px 30px;
+    border-radius:3px;display:inline-block;transition:background .3s;}
+  .enter:hover{background:var(--accent);}
+
+  .note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--paper);
+    background:color-mix(in srgb,var(--ink) 85%,transparent);padding:7px 14px;border-radius:999px;
+    opacity:0;transition:opacity .4s;pointer-events:none;}
+
+  [data-en]{display:none !important;}
+  [lang-en] [data-es]{display:none !important;}
+  [lang-en] [data-en]{display:revert !important;}
+
+  @media(max-width:860px){
+    .reading{grid-template-columns:1fr;}
+    .rail{display:none;}
+  }
+</style>
+</head>
+<body data-screen-label="Dirección 2 — Editorial">
+  <div class="topo"></div>
+
+  <header class="topbar">
+    <div class="brand">la sombra <b>en el sendero</b></div>
+    <nav class="nav">
+      <a href="#c1">El viaje</a><a href="#c1">Mapa</a><a href="#c1">Diario</a>
+      <button class="lang" id="lang"><span class="on">ES</span><span>·</span><span>EN</span></button>
+    </nav>
+  </header>
+
+  <!-- MASTHEAD -->
+  <section class="masthead" data-screen-label="Portada">
+    <div class="dateline">
+      <span><b data-es>Cuaderno de ruta</b><b data-en>Field notebook</b></span>
+      <span data-es>Vol. I · Frontera Sur → Frontera Norte</span>
+      <span data-en>Vol. I · South Border → North Border</span>
+      <span>5 000 km · CDT + PCT</span>
+    </div>
+
+    <div class="hero-center">
+      <div class="eyebrow"><span data-es>Un diario de travesía</span><span data-en>A thru-hike journal</span> — 31.3°N → 48.9°N</div>
+      <h1 class="title"><span data-es>la sombra<br><em>en el sendero</em></span><span data-en>the shadow<br><em>on the trail</em></span></h1>
+      <p class="lede">
+        <span data-es>Caminé desde el desierto de México hasta la nieve de Canadá siguiendo una sola línea sobre el mapa. Esto es lo que esa línea me hizo.</span>
+        <span data-en>I walked from the deserts of Mexico to the snow of Canada following a single line on the map. This is what that line did to me.</span>
+        <span class="alt" data-es>Texto largo, fotos intercaladas, una entrada por tramo.</span>
+        <span class="alt" data-en>Long-form writing, photos in between, one entry per stretch.</span>
+      </p>
+    </div>
+
+    <div class="scrolltag"><span data-es>Sigue la línea</span><span data-en>Follow the line</span><span class="ln"></span><span>01 / 03</span></div>
+  </section>
+
+  <!-- READING: map rail + chapters -->
+  <div class="reading">
+    <div class="rail">
+      <div class="map">
+        <span class="railcap top">Canadá · 48.9°N</span>
+        <svg viewBox="0 0 120 800" preserveAspectRatio="none">
+          <path class="road" id="road" d="M60,8 C30,90 90,150 60,240 C32,320 92,380 60,470 C30,560 90,620 60,720 C50,760 60,780 60,792"/>
+          <path class="road-done" id="roadDone" d="M60,8 C30,90 90,150 60,240 C32,320 92,380 60,470 C30,560 90,620 60,720 C50,760 60,780 60,792"/>
+        </svg>
+        <div class="nodes" id="nodes"></div>
+        <div class="marker" id="marker"></div>
+        <span class="railcap bot">México · 31.3°N</span>
+      </div>
+    </div>
+
+    <div class="chapters">
+      <article class="chap" id="c1" data-accent="#b06a32" data-paper="#efe9dc" data-screen-label="Cap. Desierto">
+        <div class="meta"><span>01 — <span data-es>El desierto</span><span data-en>The desert</span></span><span class="co">New Mexico · mi 0–700</span></div>
+        <h2><span data-es>Donde el calor <em>borra el reloj</em></span><span data-en>Where the heat <em>erases the clock</em></span></h2>
+        <div class="body">
+          <p><span data-es>El comienzo es polvo y luz. Caminas porque amanece y paras porque anochece. El cuerpo aprende a medir el día en sombras y en litros de agua, no en horas.</span><span data-en>The beginning is dust and light. You walk because the sun rises and stop because it sets. The body learns to measure the day in shadows and liters of water, not in hours.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — amanecer en el desierto ]</span><span data-en>[ photo — desert sunrise ]</span></div>
+      </article>
+
+      <article class="chap" id="c2" data-accent="#5a7a3f" data-paper="#e9ead9" data-screen-label="Cap. Bosque">
+        <div class="meta"><span>02 — <span data-es>El bosque</span><span data-en>The forest</span></span><span class="co">Colorado · mi 700–1900</span></div>
+        <h2><span data-es>El verde que <em>te traga entero</em></span><span data-en>The green that <em>swallows you whole</em></span></h2>
+        <div class="body">
+          <p><span data-es>Luego llegan los árboles, y con ellos el silencio espeso. Días enteros sin cruzar una palabra. Aquí el sendero deja de ser una ruta y se vuelve una compañía.</span><span data-en>Then come the trees, and with them a thick silence. Whole days without a single word. Here the trail stops being a route and becomes company.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — bosque de coníferas al amanecer ]</span><span data-en>[ photo — conifer forest at dawn ]</span></div>
+      </article>
+
+      <article class="chap" id="c3" data-accent="#3f6a86" data-paper="#e4e8ea" data-screen-label="Cap. Alpino">
+        <div class="meta"><span>03 — <span data-es>La alta montaña</span><span data-en>The high country</span></span><span class="co">Montana · mi 1900–3100</span></div>
+        <h2><span data-es>Frío, azul, <em>y por fin la frontera</em></span><span data-en>Cold, blue, <em>and at last the border</em></span></h2>
+        <div class="body">
+          <p><span data-es>Al norte el aire se vuelve fino y la luz, mineral. La nieve aparece donde no debería. Canadá no es una meta: es el lugar donde por fin entiendo por qué empecé.</span><span data-en>Up north the air thins and the light turns mineral. Snow shows up where it shouldn't. Canada isn't a finish line: it's where I finally understand why I started.</span></p>
+        </div>
+        <div class="plate"><span data-es>[ foto — paso de montaña con nieve ]</span><span data-en>[ photo — snowy mountain pass ]</span></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="closing" data-screen-label="Cierre">
+    <h2><span data-es>Toda travesía deja una sombra. Esta es la mía, por escrito.</span><span data-en>Every crossing leaves a shadow. This one is mine, written down.</span></h2>
+    <a class="enter" href="#"><span data-es>Leer el diario completo</span><span data-en>Read the full journal</span></a>
+  </section>
+
+  <div class="note" id="note"></div>
+
+<script>
+  const langBtn=document.getElementById('lang');
+  const spans=langBtn.querySelectorAll('span');
+  function setLang(l){
+    document.documentElement.lang=l;
+    if(l==='en'){document.body.setAttribute('lang-en','');spans[0].classList.remove('on');spans[2].classList.add('on');}
+    else{document.body.removeAttribute('lang-en');spans[0].classList.add('on');spans[2].classList.remove('on');}
+    localStorage.setItem('lse_lang',l);
+  }
+  langBtn.addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'es':'en'));
+  setLang(localStorage.getItem('lse_lang')||'es');
+
+  /* trail rail progress */
+  const road=document.getElementById('road');
+  const done=document.getElementById('roadDone');
+  const marker=document.getElementById('marker');
+  const map=document.querySelector('.map');
+  const len=road.getTotalLength();
+  done.style.strokeDasharray=len;done.style.strokeDashoffset=len;
+
+  /* place nodes along the path */
+  const nodeData=[
+    {t:0.04,es:'Frontera de México',en:'Mexico border'},
+    {t:0.30,es:'Llega el bosque',en:'Forest begins'},
+    {t:0.62,es:'Divisoria continental',en:'Continental Divide'},
+    {t:0.96,es:'Frontera de Canadá',en:'Canada border'}
+  ];
+  const nodesEl=document.getElementById('nodes');
+  function rect(){return map.getBoundingClientRect();}
+  function buildNodes(){
+    nodesEl.innerHTML='';
+    const r=rect();
+    nodeData.forEach(n=>{
+      const pt=road.getPointAtLength(len*n.t);
+      const x=(pt.x/120)*r.width, y=(pt.y/800)*r.height;
+      const el=document.createElement('div');el.className='node';
+      el.style.top=y+'px';
+      el.innerHTML=`<span class="pt" style="top:0"></span><b>${(31.3+ (48.9-31.3)*n.t).toFixed(1)}°</b> ${document.documentElement.lang==='en'?n.en:n.es}`;
+      el.querySelector('.pt').style.left=(x - 0)+'px';
+      // position dot relative to node container
+      nodesEl.appendChild(el);
+    });
+  }
+  buildNodes();
+  window.addEventListener('resize',buildNodes);
+
+  /* section accent shift — scroll-driven (no IntersectionObserver) */
+  const chaps=[...document.querySelectorAll('.chap')];
+  function updateAccent(){
+    const mid=window.innerHeight*0.5;
+    let best=chaps[0],bestD=Infinity;
+    for(const c of chaps){
+      const r=c.getBoundingClientRect();
+      const cy=r.top+r.height/2;
+      const d=Math.abs(cy-mid);
+      if(r.bottom>0 && r.top<window.innerHeight && d<bestD){bestD=d;best=c;}
+    }
+    if(best){
+      document.documentElement.style.setProperty('--accent',best.dataset.accent);
+      document.documentElement.style.setProperty('--paper',best.dataset.paper);
+    }
+  }
+
+  /* marker + dash follow scroll through the reading block */
+  const reading=document.querySelector('.reading');
+  let ticking=false;
+  function onScroll(){
+    const r=reading.getBoundingClientRect();
+    const total=r.height-window.innerHeight;
+    let p=total>0?(-r.top)/total:0;p=Math.max(0,Math.min(1,p));
+    done.style.strokeDashoffset=len*(1-p);
+    const pt=road.getPointAtLength(len*p);
+    const mr=rect();
+    marker.style.left=((pt.x/120)*mr.width)+'px';
+    marker.style.top=((pt.y/800)*mr.height)+'px';
+    updateAccent();
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+  onScroll();
+
+  const note=document.getElementById('note');
+  function hint(t){note.textContent=t;note.style.opacity='1';clearTimeout(note._t);note._t=setTimeout(()=>note.style.opacity='0',2800);}
+  setTimeout(()=>hint('Dirección 2 — Editorial · el raíl izquierdo sigue tu avance'),700);
+</script>
+</body>
+</html>

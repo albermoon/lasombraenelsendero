@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>la sombra en el sendero — Dirección 1: Épica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+
+    /* paleta viva controlada por scroll */
+    --sky-1:#f6cf9e; --sky-2:#e8956b; --sky-3:#b04e38;
+    --m-far:#d98a6a; --m-mid:#b5654a; --m-near:#7d3f31; --m-fore:#2f1a16;
+    --ink:#faf3ea; --ink-dim:#f5e6d6;
+    --grain:0.05;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:#1c0f0d;
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--m-near);color:var(--ink);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,4vw,52px);
+    mix-blend-mode:difference;
+  }
+  .brand{
+    font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(18px,1.6vw,23px);letter-spacing:.01em;color:#fff;
+    line-height:1;
+  }
+  .nav{display:flex;align-items:center;gap:clamp(16px,2vw,34px);}
+  .nav a{
+    color:#fff;text-decoration:none;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;font-weight:500;opacity:.85;transition:opacity .3s;
+  }
+  .nav a:hover{opacity:1;}
+  .lang{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#fff;
+    border:1px solid rgba(255,255,255,.5);border-radius:999px;
+    padding:6px 12px;cursor:pointer;background:transparent;
+    display:flex;gap:7px;align-items:center;
+  }
+  .lang b{font-weight:700;}
+  .lang span{opacity:.45;}
+  .lang span.on{opacity:1;}
+
+  /* ---------- hero scene ---------- */
+  .scene{
+    position:fixed;inset:0;z-index:0;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 46%,var(--sky-3) 100%);
+    transition:background 1.1s ease;
+  }
+  .sun{
+    position:absolute;left:50%;top:54%;width:min(56vh,520px);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(255,244,224,.95) 0%,rgba(255,224,180,.5) 34%,rgba(255,200,150,0) 68%);
+    border-radius:50%;will-change:transform;
+  }
+  .layer{
+    position:absolute;left:-5%;right:-5%;bottom:0;
+    will-change:transform;
+  }
+  .layer svg{display:block;width:110%;height:auto;}
+  .l-far{bottom:30vh;}
+  .l-mid{bottom:16vh;}
+  .l-near{bottom:4vh;}
+  .l-fore{bottom:-2vh;}
+
+  /* la sombra en el sendero */
+  .trail{
+    position:absolute;left:50%;bottom:-4vh;transform:translateX(-50%);
+    width:38vw;height:60vh;z-index:4;
+    background:linear-gradient(180deg,rgba(47,26,22,0) 0%,rgba(47,26,22,.0) 30%,var(--m-fore) 100%);
+    clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+    opacity:.0;
+  }
+  .shadow{
+    position:absolute;left:50%;bottom:6vh;transform:translateX(-58%) scaleY(1);
+    width:40px;height:46vh;z-index:5;
+    background:linear-gradient(180deg,rgba(20,10,8,.0) 0%,rgba(20,10,8,.55) 60%,rgba(20,10,8,.8) 100%);
+    clip-path:polygon(36% 100%,44% 36%,40% 24%,46% 12%,54% 12%,60% 24%,56% 36%,64% 100%);
+    filter:blur(1px);
+    will-change:transform;
+  }
+
+  .grain{
+    position:fixed;inset:0;z-index:30;pointer-events:none;
+    opacity:var(--grain);mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- hero copy ---------- */
+  .hero{
+    position:relative;z-index:10;height:100vh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 clamp(20px,5vw,72px) clamp(64px,9vh,120px);
+  }
+  .kicker{
+    font-family:var(--mono);font-size:clamp(10px,1vw,12px);
+    letter-spacing:.34em;text-transform:uppercase;color:var(--ink);
+    opacity:.85;margin-bottom:18px;
+    display:flex;gap:14px;align-items:center;
+  }
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+  h1.title{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(56px,12vw,184px);line-height:.92;
+    letter-spacing:-.01em;color:var(--ink);
+    text-wrap:balance;
+    text-shadow:0 4px 40px rgba(30,12,8,.3);
+  }
+  h1.title em{font-style:italic;font-weight:500;}
+  .sub{
+    margin-top:26px;max-width:46ch;
+    font-size:clamp(15px,1.5vw,20px);line-height:1.5;font-weight:400;
+    color:var(--ink-dim);
+  }
+  .sub .en{display:block;opacity:.62;font-style:italic;margin-top:6px;
+    font-family:var(--serif);font-size:1.05em;}
+
+  .cue{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+    z-index:11;display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--ink);opacity:.7;
+  }
+  .cue .bar{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);
+    animation:drop 2.4s ease-in-out infinite;transform-origin:top;}
+  @keyframes drop{0%,100%{transform:scaleY(.3);opacity:.4;}50%{transform:scaleY(1);opacity:1;}}
+
+  /* ---------- chapters that morph palette ---------- */
+  .chapter{
+    position:relative;z-index:10;min-height:100vh;
+    display:flex;align-items:center;
+    padding:0 clamp(20px,5vw,72px);
+  }
+  .chapter .card{
+    max-width:540px;
+    backdrop-filter:blur(2px);
+  }
+  .ch-num{
+    font-family:var(--mono);font-size:12px;letter-spacing:.2em;
+    color:var(--ink);opacity:.7;margin-bottom:18px;
+    border-top:1px solid rgba(255,255,255,.35);padding-top:14px;
+    display:flex;justify-content:space-between;max-width:300px;
+  }
+  .chapter h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(34px,5vw,68px);line-height:1.02;color:var(--ink);
+    margin-bottom:20px;text-wrap:balance;
+  }
+  .chapter h2 em{font-style:italic;}
+  .chapter p{
+    font-size:clamp(15px,1.4vw,18px);line-height:1.62;color:var(--ink-dim);
+    max-width:42ch;
+  }
+  .chapter p + p{margin-top:14px;}
+  .ch-en{font-style:italic;font-family:var(--serif);font-size:1.08em;opacity:.66;}
+
+  .spacer{height:60vh;position:relative;z-index:10;}
+
+  /* closing / handoff to site */
+  .closing{
+    position:relative;z-index:10;min-height:96vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 24px;gap:30px;
+  }
+  .closing h2{font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(30px,5vw,60px);color:var(--ink);max-width:16ch;line-height:1.06;}
+  .enter{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink);border:1px solid rgba(255,255,255,.5);border-radius:999px;
+    padding:15px 30px;text-decoration:none;transition:all .35s;
+    background:rgba(255,255,255,.04);
+  }
+  .enter:hover{background:var(--ink);color:#241310;border-color:var(--ink);}
+
+  .note{
+    position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#fff;
+    background:rgba(20,10,8,.5);padding:7px 14px;border-radius:999px;
+    backdrop-filter:blur(6px);opacity:.0;transition:opacity .4s;pointer-events:none;
+  }
+  [data-en]{display:none !important;}
+  [lang-en] [data-es]{display:none !important;}
+  [lang-en] [data-en]{display:revert !important;}
+</style>
+</head>
+<body data-screen-label="Dirección 1 — Épica">
+
+  <div class="grain"></div>
+
+  <!-- SCENE -->
+  <div class="scene" id="scene">
+    <div class="sun" id="sun"></div>
+
+    <div class="layer l-far" id="lFar">
+      <svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path d="M0,300 L0,150 C140,120 240,180 360,140 C500,95 560,170 720,120 C880,72 980,160 1120,118 C1240,82 1320,140 1400,120 L1400,300 Z" fill="var(--m-far)"/></svg>
+    </div>
+    <div class="layer l-mid" id="lMid">
+      <svg viewBox="0 0 1400 320" preserveAspectRatio="none"><path d="M0,320 L0,180 C120,120 200,210 320,150 C460,80 540,200 680,150 C820,100 900,210 1040,150 C1180,90 1300,180 1400,150 L1400,320 Z" fill="var(--m-mid)"/></svg>
+    </div>
+    <div class="layer l-near" id="lNear">
+      <svg viewBox="0 0 1400 360" preserveAspectRatio="none"><path d="M0,360 L0,210 C160,120 260,250 420,180 C560,118 660,240 820,180 C980,120 1080,230 1240,170 C1320,140 1370,200 1400,185 L1400,360 Z" fill="var(--m-near)"/></svg>
+    </div>
+
+    <div class="trail" id="trail"></div>
+    <div class="shadow" id="shadow"></div>
+
+    <div class="layer l-fore" id="lFore">
+      <svg viewBox="0 0 1400 240" preserveAspectRatio="none"><path d="M0,240 L0,120 C220,60 360,160 560,110 C720,70 760,150 980,120 C1160,96 1260,150 1400,110 L1400,240 Z" fill="var(--m-fore)"/></svg>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">la sombra en el sendero</div>
+    <nav class="nav">
+      <a href="#cap1">El viaje</a>
+      <a href="#cap2">Diario</a>
+      <button class="lang" id="lang"><span class="on">ES</span><span>/</span><span>EN</span></button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" data-screen-label="Portada">
+    <div class="kicker"><span class="dot"></span>México <span data-es>→</span><span data-en>→</span> Canadá · 5 000 km · CDT + PCT</div>
+    <h1 class="title">
+      <span data-es>la sombra<br><em>en el sendero</em></span>
+      <span data-en>the shadow<br><em>on the trail</em></span>
+    </h1>
+    <p class="sub">
+      <span data-es>Una caminata de frontera a frontera. Cada paso cambia la tierra bajo mis pies — y algo cambia también dentro.</span>
+      <span data-en>A walk from border to border. Every step changes the ground beneath me — and something shifts within, too.</span>
+      <span class="en" data-es>From the Mexican desert to the Canadian snow.</span>
+      <span class="en" data-en>Del desierto mexicano a la nieve canadiense.</span>
+    </p>
+  </section>
+
+  <div class="cue">
+    <span data-es>Desliza</span><span data-en>Scroll</span>
+    <span class="bar"></span>
+  </div>
+
+  <!-- CHAPTER 1 — DESIERTO -->
+  <section class="chapter" id="cap1" data-screen-label="Capítulo Desierto">
+    <div class="card">
+      <div class="ch-num"><span>01 — <span data-es>El desierto</span><span data-en>The desert</span></span><span>N 31.3°</span></div>
+      <h2><span data-es>Donde el calor <em>borra el reloj</em></span><span data-en>Where the heat <em>erases the clock</em></span></h2>
+      <p><span data-es>El comienzo es polvo y luz. Caminas porque amanece y paras porque anochece. El cuerpo aprende a medir el día en sombras y en agua.</span><span data-en>The beginning is dust and light. You walk because the sun rises and stop because it sets. The body learns to measure the day in shadow and in water.</span></p>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+
+  <!-- CHAPTER 2 — BOSQUE -->
+  <section class="chapter" id="cap2" data-screen-label="Capítulo Bosque">
+    <div class="card">
+      <div class="ch-num"><span>02 — <span data-es>El bosque</span><span data-en>The forest</span></span><span>N 40.6°</span></div>
+      <h2><span data-es>El verde que <em>te traga entero</em></span><span data-en>The green that <em>swallows you whole</em></span></h2>
+      <p><span data-es>Luego llegan los árboles, y con ellos el silencio espeso. Días enteros sin cruzar una palabra con nadie. Aquí el sendero deja de ser una ruta y se vuelve una compañía.</span><span data-en>Then come the trees, and with them a thick silence. Whole days without a single word to anyone. Here the trail stops being a route and becomes company.</span></p>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+
+  <!-- CHAPTER 3 — ALPINO -->
+  <section class="chapter" id="cap3" data-screen-label="Capítulo Alpino">
+    <div class="card">
+      <div class="ch-num"><span>03 — <span data-es>La alta montaña</span><span data-en>The high mountains</span></span><span>N 48.9°</span></div>
+      <h2><span data-es>Frío, azul, <em>y por fin la frontera</em></span><span data-en>Cold, blue, <em>and at last the border</em></span></h2>
+      <p><span data-es>Al norte el aire se vuelve fino y la luz, mineral. La nieve aparece donde no debería. Canadá no es una meta: es el lugar donde por fin entiendo por qué empecé.</span><span data-en>Up north the air thins and the light turns mineral. Snow shows up where it shouldn't. Canada isn't a finish line: it's where I finally understand why I started.</span></p>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" data-screen-label="Cierre">
+    <h2><span data-es>Esta es la historia que dejó la sombra.</span><span data-en>This is the story the shadow left behind.</span></h2>
+    <a class="enter" href="#"><span data-es>Entrar al diario</span><span data-en>Enter the journal</span></a>
+  </section>
+
+  <div class="note" id="note"></div>
+
+<script>
+  /* ---------- language toggle ---------- */
+  const langBtn=document.getElementById('lang');
+  const spans=langBtn.querySelectorAll('span');
+  function setLang(l){
+    document.documentElement.lang=l;
+    if(l==='en'){document.body.setAttribute('lang-en','');spans[0].classList.remove('on');spans[2].classList.add('on');}
+    else{document.body.removeAttribute('lang-en');spans[0].classList.add('on');spans[2].classList.remove('on');}
+    localStorage.setItem('lse_lang',l);
+  }
+  langBtn.addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'es':'en'));
+  setLang(localStorage.getItem('lse_lang')||'es');
+
+  /* ---------- palette stops along the journey ---------- */
+  const stops=[
+    {at:0.00, v:{'--sky-1':'#f6cf9e','--sky-2':'#e8956b','--sky-3':'#b04e38','--m-far':'#d98a6a','--m-mid':'#b5654a','--m-near':'#7d3f31','--m-fore':'#2f1a16','--ink':'#faf3ea','--ink-dim':'#f5e6d6'}},
+    {at:0.30, v:{'--sky-1':'#e8b98c','--sky-2':'#c79a6e','--sky-3':'#8a6f4e','--m-far':'#a9a06f','--m-mid':'#7e8553','--m-near':'#55602f','--m-fore':'#27331c','--ink':'#f6f0e2','--ink-dim':'#e9e6cf'}},
+    {at:0.55, v:{'--sky-1':'#b9c79a','--sky-2':'#7e9a6e','--sky-3':'#3f5a3a','--m-far':'#6f8a64','--m-mid':'#47633f','--m-near':'#2c4429','--m-fore':'#16271a','--ink':'#f2f4e8','--ink-dim':'#dfe7d4'}},
+    {at:0.78, v:{'--sky-1':'#aebfc4','--sky-2':'#7e97a6','--sky-3':'#3f5466','--m-far':'#7d93a3','--m-mid':'#516778','--m-near':'#33485a','--m-fore':'#1a2735','--ink':'#eef3f6','--ink-dim':'#d8e2ea'}},
+    {at:1.00, v:{'--sky-1':'#dfe9ee','--sky-2':'#a9c0cf','--sky-3':'#5d7689','--m-far':'#b9cdd8','--m-mid':'#8aa3b2','--m-near':'#5e7589','--m-fore':'#33485a','--ink':'#ffffff','--ink-dim':'#e7eef3'}}
+  ];
+  const root=document.documentElement;
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function hex2rgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+  function rgb2hex(r){return '#'+r.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');}
+  function mixHex(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex([lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t)]);}
+
+  function applyPalette(p){
+    let i=0;while(i<stops.length-1 && p>stops[i+1].at)i++;
+    const a=stops[i],b=stops[Math.min(i+1,stops.length-1)];
+    const t=b.at===a.at?0:(p-a.at)/(b.at-a.at);
+    for(const k in a.v){root.style.setProperty(k,mixHex(a.v[k],b.v[k],Math.max(0,Math.min(1,t))));}
+  }
+
+  /* ---------- parallax + scroll ---------- */
+  const sun=document.getElementById('sun');
+  const lFar=document.getElementById('lFar'),lMid=document.getElementById('lMid'),
+        lNear=document.getElementById('lNear'),lFore=document.getElementById('lFore'),
+        shadow=document.getElementById('shadow'),trail=document.getElementById('trail');
+  let ticking=false;
+  function onScroll(){
+    const max=document.body.scrollHeight-window.innerHeight;
+    const p=max>0?window.scrollY/max:0;
+    applyPalette(p);
+    const y=window.scrollY;
+    sun.style.transform=`translate(-50%,calc(-50% + ${y*0.22}px))`;
+    lFar.style.transform=`translateY(${y*0.05}px)`;
+    lMid.style.transform=`translateY(${y*0.12}px)`;
+    lNear.style.transform=`translateY(${y*0.22}px)`;
+    lFore.style.transform=`translateY(${y*0.34}px)`;
+    // shadow grows + drifts as the sun lowers
+    const grow=1+p*1.1;
+    shadow.style.transform=`translateX(-58%) translateY(${y*0.28}px) scaleY(${grow})`;
+    shadow.style.opacity=String(0.5+p*0.4);
+    trail.style.opacity=String(Math.min(0.9,p*1.6));
+    trail.style.transform=`translateX(-50%) translateY(${y*0.3}px)`;
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+  onScroll();
+
+  /* ---------- hint ---------- */
+  const note=document.getElementById('note');
+  function hint(t){note.textContent=t;note.style.opacity='1';clearTimeout(note._t);note._t=setTimeout(()=>note.style.opacity='0',2600);}
+  setTimeout(()=>hint(document.documentElement.lang==='en'?'Dirección 1 — Épica · scroll to morph the world':'Dirección 1 — Épica · haz scroll para transformar el mundo'),700);
+</script>
+</body>
+</html>

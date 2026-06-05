@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sección 1. Frontera México a Lordsburg — la sombra en el sendero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --serif:"Spectral",Georgia,serif;
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --paper:#faf9f5; --ink:#221d16; --ink-2:#6a6052; --accent:#b06a32;
+    --line:rgba(34,29,22,.16); --panel:#f1ede4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:var(--accent);color:var(--paper);}
+  a{color:inherit;}
+
+  /* subtle desert atmosphere */
+  .sun{position:fixed;top:8%;right:9%;width:clamp(70px,9vw,120px);aspect-ratio:1;border-radius:50%;z-index:0;
+    background:radial-gradient(circle at 50% 50%,#fff7e6 0%,#ffdf9e 44%,rgba(255,223,158,0) 72%);}
+  .dunes{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:0;pointer-events:none;}
+  .dunes svg{position:absolute;inset:0;width:100%;height:100%;}
+  .dunes path{fill:var(--ink);opacity:.07;}
+
+  /* reading progress */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;}
+
+  /* top bar */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:15px clamp(18px,4vw,44px);border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--paper) 84%,transparent);backdrop-filter:blur(10px);}
+  .brand{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;text-decoration:none;white-space:nowrap;}
+  .brand b{font-style:normal;font-weight:600;}
+  .back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);opacity:.7;display:flex;align-items:center;gap:8px;transition:opacity .3s;}
+  .back:hover{opacity:1;}
+
+  /* article shell */
+  .wrap{position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:128px clamp(20px,5vw,56px) 60px;}
+  .col{max-width:104ch;margin:0 auto;}
+
+  .eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-2);margin-bottom:22px;}
+  .zone{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+    background:var(--accent);padding:5px 11px;border-radius:999px;}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.6vw,62px);line-height:1.04;
+    letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance;}
+  h1 em{font-style:italic;color:var(--accent);}
+
+  .facts{display:flex;flex-wrap:wrap;gap:0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);
+    margin-bottom:40px;}
+  .facts div{flex:1;min-width:120px;padding:16px 4px 16px 0;}
+  .facts .n{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1;}
+  .facts .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:7px;}
+
+  .epigraph{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.4vw,27px);
+    line-height:1.4;color:var(--ink);text-align:center;margin:8px auto 48px;max-width:30ch;text-wrap:balance;}
+  .epigraph .src{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);margin-top:18px;}
+
+  .body p{font-size:clamp(16.5px,1.5vw,19px);line-height:1.74;color:var(--ink);margin-bottom:24px;}
+  .body p:first-of-type::first-letter{font-family:var(--serif);font-weight:500;float:left;font-size:4.1em;
+    line-height:.82;padding:6px 12px 0 0;color:var(--accent);}
+  .body .lead{font-size:clamp(18px,1.7vw,21px);color:var(--ink);}
+
+  figure{margin:42px 0;}
+  figure.bleed{max-width:1100px;margin-left:50%;transform:translateX(-50%);width:92vw;}
+  .ph{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);
+    display:block;}
+  .ph img{display:block;width:100%;height:100%;object-fit:cover;}
+  .ph.r32{aspect-ratio:3/2;} .ph.r45{aspect-ratio:4/5;} .ph.r11{aspect-ratio:1/1;}
+  .ph .tag{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+    color:var(--ink-2);background:var(--paper);padding:3px 8px;border:1px solid var(--line);border-radius:4px;}
+  figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink-2);margin-top:10px;text-align:center;}
+
+  .pull{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(24px,3.4vw,40px);
+    line-height:1.2;color:var(--accent);margin:50px 0;text-wrap:balance;border-left:2px solid var(--accent);padding-left:24px;}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:42px 0;}
+  @media(max-width:560px){.twocol{grid-template-columns:1fr;}}
+
+  .gallery{margin:54px 0 0;}
+  .gallery h2{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+    border-top:1.5px solid var(--ink);padding-top:14px;margin-bottom:20px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);}}
+
+  .entryfoot{max-width:104ch;margin:64px auto 0;border-top:1px solid var(--line);padding-top:26px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+  .entryfoot .nav{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);opacity:.75;transition:opacity .3s;}
+  .entryfoot .nav:hover{opacity:1;color:var(--accent);}
+  .entryfoot .sig{font-family:var(--serif);font-style:italic;color:var(--ink-2);}
+  .date{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase;}
+</style>
+</head>
+<body data-screen-label="Entrada — Sección 1">
+  <div class="progress" id="progress"></div>
+  <div class="sun"></div>
+  <div class="dunes"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0,300 L0,210 C200,170 360,230 520,200 C700,166 840,232 1020,198 C1210,164 1330,210 1440,194 L1440,300Z"/></svg></div>
+
+  <header class="topbar">
+    <a class="brand" href="../La sombra en el sendero.html">la sombra <b>en el sendero</b></a>
+    <a class="back" href="../La sombra en el sendero.html#diario"><span>←</span> Volver al diario</a>
+  </header>
+
+  <article class="wrap">
+    <div class="col">
+      <div class="eyebrow"><span class="zone">Desierto</span> New Mexico · CDT · Sección 01</div>
+      <h1>Frontera de México <em>a Lordsburg</em></h1>
+
+      <div class="facts">
+        <div><div class="n">4</div><div class="l">días</div></div>
+        <div><div class="n">85,5</div><div class="l">millas</div></div>
+        <div><div class="n">137,59</div><div class="l">kilómetros</div></div>
+        <div><div class="n">31.3°N</div><div class="l">frontera sur</div></div>
+      </div>
+
+      <p class="epigraph">«¿Hay alguna sombra? No vendemos de eso aquí. —Qué duro es empezar—»<span class="src">El desierto, día 1</span></p>
+    </div>
+
+    <div class="body col">
+      <p>Por fin, tras seis horas de coche, estábamos en Lordsburg. ¡Muchas gracias desde aquí a la conductora y copilota!</p>
+
+      <p>Lordsburg es el pueblo más meridional por el que tendríamos que volver a pasar en unos días, y desde el que sale el transporte que te lleva hasta la frontera con México y el Monumento del CDT. Es un pueblo venido a menos, con gran cantidad de sus locales, edificios y viviendas cerrados y abandonados. La vía del tren al norte y la autovía al sur hacen que siempre haya ruido pese a que apenas ves gente.</p>
+
+      <figure>
+        <span class="ph r32"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.31-1-1.jpeg" alt="El sendero en el desierto" loading="lazy" /><span class="tag">[ foto ]</span></span>
+        <figcaption>El monumento del CDT en la frontera — kilómetro cero.</figcaption>
+      </figure>
+
+      <p>Tras las seis horas de coche y ya de noche, aparcamos en el primer motel que vimos, próximo a las vías férreas. Un error: toda la noche pasaron trenes haciendo sonar sus sirenas y despertándonos con micro infartos, pareciendo que íbamos a ser arroyados cada vez. Superada la noche y mal dormidos, por fin llegamos al punto de encuentro, nerviosos pero excitados y con muchas ganas de empezar. Nos presentamos a los otros hikers, éramos siete en total, cinco hombres y dos mujeres.</p>
+
+      <p>Tras unos minutos para recibir nuestras chapas y el bidet portátil que te regalan (sí, un taponcillo con agujeros que se pone en una botella y que utilizas para remojarte después de cagar en un agujero que previamente has de excavar con tu palita ultraligera —«cat hole» lo llaman aquí—, y que después tapas y dejas enterrado: parece una tontería, pero ese taponcillo-bidet funciona a las mil maravillas; ahí fuera es difícil mantenerse aseado e higiene es sinónimo de salud), nos despedimos de nuestras acompañantes, que no eran otras que mi madre y su amiga Donna, y por fin subimos al coche que nos llevaría al inicio del trail en su extremo sur.</p>
+
+      <p>El viaje hasta el inicio duró tres horas, pinchazo de rueda incluido. Una vez ahí, nos hicimos unas fotos y cada uno echó a caminar cuando quiso y al ritmo que quiso. Manu y yo hicimos una malísima gestión de ese día. El calor era intenso, pero sobre todo la insolación era brutal: no había sombras, no habíamos dormido bien, no nos hidratamos bien antes de empezar y bebimos poco hasta la primera <em>water caché</em>. Tanto es así que yo tuve un leve golpe de calor y Manu tampoco estaba perfecto, aunque sí más entero que yo. Cuando por fin nos recuperamos, conseguimos llegar al punto de agua, comer, hidratarnos y recargar energía. Anduvimos cinco millas más ese día, haciendo un total de 17 millas (unos 27 km). Agotados, montamos la tienda, estiramos, cenamos y nos acostamos en lo que se preveía una noche fresca y plácida. No contábamos con el viento: otro día durmiendo regular.</p>
+
+      <div class="twocol">
+        <figure style="margin:0"><span class="ph r45"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.28-1.jpeg" alt="" loading="lazy" /><span class="tag">[ foto ]</span></span></figure>
+        <figure style="margin:0"><span class="ph r45"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.31-3.jpeg" alt="" loading="lazy" /><span class="tag">[ foto ]</span></span></figure>
+      </div>
+
+      <p>Los otros tres días se sucedieron de <em>water caché</em> en <em>water caché</em> —puntos de agua artificiales aprovisionados por la Asociación del CDT, ya que en esta primera sección no hay puntos de agua naturales—. Además, había un par de tanques metálicos mantenidos por rancheros y destinados al ganado, de donde pudimos o decidimos coger agua también, y otros tantos con mucho peor aspecto donde no la cogimos. Esta escasez de agua, junto con la insolación constante, hacían del sendero un entorno hostil y brutal que te obligaba a portear cuatro litros de agua en tiradas de unas 15 millas (24 km) entre punto y punto, y que tampoco te permitía parar a descansar: la falta de sombra impedía el descanso.</p>
+
+      <p class="pull">El desierto es inmisericorde y te pone en tu sitio rápidamente.</p>
+
+      <p>Así se sucedieron los días, con comienzos de jornada muy tempranos para evitar el sol lo máximo posible. Nos levantábamos a las cuatro de la mañana, recogíamos todo, comíamos algo y a las cinco ya estábamos caminando con los frontales encendidos, bien atentos al suelo para no pisar ninguna serpiente de cascabel aletargada. Aun así, la primera que vimos fue porque casi la pisamos; después veríamos hasta cinco ejemplares en esta sección, cuatro de ellas el último día. Vaya fiesta de sustos y saltos cada vez que hacen sonar su cascabel.</p>
+
+      <p>Las horas de caminar se pasan en su mayoría en silencio, especialmente cuanto más alto está el sol. Sabemos que tardamos unas cinco horas en recorrer 15 millas y que cada hora bebemos alrededor de medio litro, así que siempre llegamos al siguiente punto de agua con alguna botella llena, guardando un poco por si acaso no pudiéramos recargar. Esto nunca se da, pero más vale prevenir.</p>
+
+      <figure class="bleed">
+        <span class="ph r32"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.29.jpeg" alt="Paisaje del desierto de Nuevo México" loading="lazy" /><span class="tag">[ foto ]</span></span>
+        <figcaption>Kilómetros de polvo y luz: el desierto de Nuevo México entre <em>water cachés</em>.</figcaption>
+      </figure>
+
+      <p>Intentamos hacer coincidir la comida con los puntos de agua y, tras descansar al menos una hora, seguir caminando hasta las cinco de la tarde aproximadamente, momento en el que nuestros cuerpos —doloridos por la falta de costumbre, cubiertos de una mezcla de polvo, sudor y crema solar— ya no aguantan más. Tampoco nuestras plantas de los pies, literalmente machacadas bajo el peso de las mochilas y abrasadas por el calor que refleja el suelo. Así, si encontramos un sitio plano para la tienda y alguna sombra que ya se alarga por la inclinación del sol de la tarde, ese es nuestro sitio. Ahí nos dejamos caer y ahí empieza la rutina de todas las tardes.</p>
+
+      <p>Nos tumbamos sobre los aislantes, nos descalzamos y quitamos la camiseta sudada. Empezamos a estirar y a masajearnos las piernas con unas pelotas de corcho que hemos traído —no pesan nada y alivian mucho—, también con las botellas de agua: hay que darle varios usos al material que llevas. Nos hidratamos, hablamos algo, comentamos lo duro que ha sido el día y lo mucho que hemos andado. Preparamos la cena —de nuevo arroz con judías deshidratadas y puré de patata en polvo, y un batido de proteínas—. Toca lavarse los dientes y a dormir; estamos agotados.</p>
+
+      <p>Así se suceden los días en esta primera sección, muy silenciosa: apenas hablamos de casi nada, el calor te aplasta, el cuerpo te suplica que pares, los tendones se tensan y duelen y las plantas de los pies —en mi caso— se llenan de ampollas. Pero parar no es una opción: esparadrapo y a funcionar. No es que no queramos parar, es que no hay lugar donde descansar. Lo mejor que podemos hacer es salir de aquí cuanto antes, esperando que el cuerpo aguante, ya que empezar fuerte no es la mejor opción.</p>
+
+      <p>Con el paso de los días te vas haciendo al tormento y al proceso; incluso disfrutas de algún rato, de las pocas sombras que vas encontrando y de los puntos de agua. Al menos el cielo es precioso, y el paisaje a ratos también lo es —o quizá podemos disfrutarlo cuando no estamos demasiado cansados—. Pronto dejamos de ver al resto de compañeros: cada uno va a su ritmo. Aprovechamos esta soledad para remojarnos en los bebederos de vacas donde no vamos a coger agua y, así, al menos asearnos un poco.</p>
+
+      <div class="twocol">
+        <figure style="margin:0"><span class="ph r32"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.28.jpeg" alt="" loading="lazy" /><span class="tag">[ foto ]</span></span></figure>
+        <figure style="margin:0"><span class="ph r32"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.32-2.jpeg" alt="" loading="lazy" /><span class="tag">[ foto ]</span></span></figure>
+      </div>
+
+      <p>Leemos en los registros de agua que <em>The O.G.</em> —«The Old Gangster», llamado así porque ya hizo el Appalachian Trail en 1984— va por delante de nosotros; al resto intuimos que van por detrás.</p>
+
+      <p>Al cuarto día el cielo se cubre de nubes y esto se nota con creces. No hace falta beber tanta agua, el ritmo al que caminamos es más alegre, vamos hablando, disfrutando, y sabemos además que será nuestra última etapa de esta sección y que llegaremos a Lordsburg al mediodía. Parecía que también lo sabían las cascabeles: ¡cuatro vimos y cuatro saltos dimos! Por suerte también vimos un Monstruo de Gila, un lagarto venenoso de color negro con rayas rojas o naranjas, un regalo haberlo encontrado por lo difícil que es de ver. Y al final del camino, el pueblo de Lordsburg: un motel donde ducharse y lavar la ropa, un McDonald's y un par de tiendas de comida.</p>
+
+      <p>En el McDonald's nos encontramos a O.G.; no sabemos si lo volveremos a ver. El descanso en el motel fue merecido y recuperador. Llegamos con dolores en los tendones; esperamos que las 24 horas sin caminar ayuden y que la siguiente sección sea un poco menos dura.</p>
+
+      <div class="gallery">
+        <h2>Más de esta sección</h2>
+        <div class="grid">
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.29-1.jpeg" alt="" loading="lazy" /></span>
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.32-1.jpeg" alt="" loading="lazy" /></span>
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.30.jpeg" alt="" loading="lazy" /></span>
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.29-2.jpeg" alt="" loading="lazy" /></span>
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.53.30-1.jpeg" alt="" loading="lazy" /></span>
+          <span class="ph r11"><img src="https://i0.wp.com/lasombraenelsendero.wordpress.com/wp-content/uploads/2026/06/whatsapp-image-2026-05-27-at-08.54.00.jpeg" alt="" loading="lazy" /></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entryfoot">
+      <a class="nav" href="#">← <span data-es>Entrada anterior</span></a>
+      <span class="date">junio 3, 2026 · ©Diego</span>
+      <a class="nav" href="../La sombra en el sendero.html#diario">Diario →</a>
+    </div>
+  </article>
+
+<script>
+  const prog=document.getElementById('progress');
+  function onScroll(){
+    const max=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
