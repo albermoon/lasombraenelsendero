@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — la sombra en el sendero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet" />
+<style>
+:root {
+  --serif: "Spectral", Georgia, serif;
+  --sans: "Archivo", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --paper: #efe9dc;
+  --ink: #241f18;
+  --ink-2: #6a6052;
+  --accent: #b06a32;
+  --line: rgba(36,31,24,.16);
+  --panel: #e7e0d1;
+  --white: #fff;
+  --danger: #c0392b;
+  --success: #3d7a42;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { background: var(--paper); }
+body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+.hidden { display: none !important; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 32px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.brand { font-family: var(--serif); font-style: italic; font-size: 18px; font-weight: 500; text-decoration: none; color: var(--ink); }
+.brand b { font-style: normal; font-weight: 600; }
+.brand-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-left: 14px; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.user-badge { font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  padding: 10px 20px; border-radius: 5px; border: 1px solid var(--line); cursor: pointer;
+  background: transparent; color: var(--ink); transition: background .2s, color .2s, border-color .2s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-accent:hover { filter: brightness(1.1); background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-sm { padding: 6px 13px; font-size: 10px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+/* ── LOGIN VIEW ── */
+#view-login {
+  display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 57px);
+}
+.login-card {
+  width: 100%; max-width: 440px; margin: 40px 20px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  padding: 48px 40px;
+}
+.login-card h2 { font-family: var(--serif); font-weight: 300; font-size: 28px; margin-bottom: 8px; }
+.login-card h2 em { font-style: italic; color: var(--accent); }
+.login-card p { font-size: 14px; color: var(--ink-2); line-height: 1.5; margin-bottom: 28px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field label { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  font-family: var(--sans); font-size: 14px; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 5px;
+  padding: 10px 13px; background: var(--paper); width: 100%;
+  transition: border-color .2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent);
+}
+.login-help { font-family: var(--mono); font-size: 10px; color: var(--ink-2); margin-top: 14px; line-height: 1.6; }
+.login-help a { color: var(--accent); }
+.error-inline { font-family: var(--mono); font-size: 11px; color: var(--danger); margin-top: 10px; }
+
+/* ── LIST VIEW ── */
+#view-list { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+.list-header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  border-top: 1.5px solid var(--ink); padding-top: 14px; margin-bottom: 32px;
+}
+.list-header h2 { font-family: var(--serif); font-weight: 300; font-size: 32px; }
+.list-header h2 em { font-style: italic; color: var(--accent); }
+.post-table { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.post-row {
+  background: var(--paper); display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 16px 20px; transition: background .2s;
+}
+.post-row:hover { background: var(--panel); }
+.post-row-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.post-row-title { font-family: var(--serif); font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.post-row-meta { font-family: var(--mono); font-size: 10px; color: var(--ink-2); letter-spacing: .04em; }
+.post-row-zone { display: inline-block; padding: 3px 9px; border-radius: 999px; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin-right: 8px; }
+.post-row-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--ink-2); font-family: var(--serif); font-style: italic; font-size: 18px; }
+.loading-state { text-align: center; padding: 40px; color: var(--ink-2); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+
+/* ── EDITOR VIEW ── */
+#view-editor { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+.editor-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-top: 1.5px solid var(--ink); padding-top: 14px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.editor-header h2 { font-family: var(--serif); font-weight: 300; font-size: 28px; }
+.editor-header h2 em { font-style: italic; color: var(--accent); }
+.editor-header-actions { display: flex; gap: 10px; align-items: center; }
+.editor-grid { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
+@media(max-width: 860px) { .editor-grid { grid-template-columns: 1fr; } }
+
+/* Sidebar metadata */
+.meta-panel {
+  background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+  padding: 24px; display: flex; flex-direction: column; gap: 14px;
+  position: sticky; top: 80px;
+}
+.meta-panel-title { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.field-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-group .field { margin-bottom: 0; }
+.field { margin-bottom: 0; }
+.field input, .field select, .field textarea { font-size: 13px; padding: 9px 11px; }
+
+/* Editor panel */
+.editor-panel { display: flex; flex-direction: column; gap: 16px; }
+.editor-title-field {
+  font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); font-weight: 300;
+  border: none; border-bottom: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  padding: 8px 0; width: 100%; outline: none; line-height: 1.1;
+}
+.editor-title-field::placeholder { color: var(--ink-2); }
+.editor-subtitle-field {
+  font-family: var(--serif); font-style: italic; font-size: 20px;
+  border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--accent);
+  padding: 6px 0; width: 100%; outline: none;
+}
+.editor-subtitle-field::placeholder { color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Rich text extra toolbar */
+.extra-toolbar {
+  display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.extra-toolbar-label { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); align-self: center; }
+
+/* Quill overrides */
+.ql-container { font-family: var(--serif); font-size: 17px; border: none !important; min-height: 400px; }
+.ql-toolbar { border: 1px solid var(--line) !important; border-radius: 5px 5px 0 0; background: var(--paper); }
+.ql-container.ql-snow { border: 1px solid var(--line) !important; border-top: none !important; border-radius: 0 0 5px 5px; background: var(--white); }
+.ql-editor { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--ink); min-height: 380px; padding: 20px 24px; }
+.ql-editor p { margin-bottom: 1em; }
+.ql-editor .pull { border-left: 2px solid var(--accent); padding-left: 20px; font-style: italic; font-size: 1.35em; color: var(--accent); line-height: 1.3; }
+.ql-editor blockquote { border-left: 2px solid var(--line); padding-left: 16px; color: var(--ink-2); font-style: italic; }
+.ql-editor h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6em; margin: 1.2em 0 .4em; }
+.ql-editor h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25em; margin: 1em 0 .4em; color: var(--ink-2); }
+.ql-editor img { max-width: 100%; border-radius: 4px; margin: 8px 0; }
+.ql-editor .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.ql-editor .bleed-img { max-width: 100%; margin: 20px -24px; }
+.ql-editor .bleed-img img { width: 100%; }
+.ql-editor figcaption { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-align: center; margin-top: 6px; }
+.ql-snow .ql-picker { color: var(--ink); }
+.ql-snow .ql-stroke { stroke: var(--ink); }
+.ql-snow .ql-fill { fill: var(--ink); }
+.ql-snow .ql-picker-options { background: var(--paper); border-color: var(--line); }
+
+/* ── TOAST / STATUS ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  padding: 10px 20px; border-radius: 999px;
+  opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 100; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+.toast.error { background: var(--danger); }
+
+/* ── SPINNER ── */
+.spinner {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-top-color: transparent; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── CONFIRM DIALOG ── */
+.overlay { position: fixed; inset: 0; background: rgba(36,31,24,.5); z-index: 90; display: flex; align-items: center; justify-content: center; }
+.dialog { background: var(--white); border-radius: 10px; padding: 32px; max-width: 360px; width: 90%; }
+.dialog h3 { font-family: var(--serif); font-size: 20px; margin-bottom: 10px; }
+.dialog p { font-size: 14px; color: var(--ink-2); margin-bottom: 24px; line-height: 1.5; }
+.dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:0">
+    <a class="brand" href="../La sombra en el sendero.html">la sombra <b>en el sendero</b></a>
+    <span class="brand-tag">Admin</span>
+  </div>
+  <div class="topbar-right" id="topbar-right">
+    <span class="user-badge hidden" id="user-badge"></span>
+    <button class="btn btn-sm hidden" id="btn-logout">Salir</button>
+  </div>
+</header>
+
+<!-- ══ LOGIN VIEW ══ -->
+<div id="view-login">
+  <div class="login-card">
+    <h2>Accede al <em>panel</em></h2>
+    <p>Introduce tu Personal Access Token de GitHub con permiso <code>repo</code> para gestionar las entradas del blog.</p>
+    <div class="field">
+      <label>GitHub Token</label>
+      <input type="password" id="input-token" placeholder="ghp_…" autocomplete="off" />
+    </div>
+    <button class="btn btn-accent" id="btn-login" style="width:100%;justify-content:center">
+      <span id="login-label">Entrar</span>
+    </button>
+    <div class="error-inline hidden" id="login-error"></div>
+    <p class="login-help">
+      No tienes token aún? → <a href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noopener">Crear en GitHub</a><br>
+      Marca el permiso <strong>repo</strong> y cópialo aquí.
+    </p>
+  </div>
+</div>
+
+<!-- ══ LIST VIEW ══ -->
+<div id="view-list" class="hidden">
+  <div class="list-header">
+    <h2>Entradas del <em>diario</em></h2>
+    <button class="btn btn-accent" id="btn-new">+ Nueva entrada</button>
+  </div>
+  <div id="post-table" class="post-table">
+    <div class="loading-state">Cargando…</div>
+  </div>
+</div>
+
+<!-- ══ EDITOR VIEW ══ -->
+<div id="view-editor" class="hidden">
+  <div class="editor-header">
+    <h2 id="editor-heading">Nueva <em>entrada</em></h2>
+    <div class="editor-header-actions">
+      <button class="btn btn-sm" id="btn-cancel">← Volver</button>
+      <button class="btn btn-accent" id="btn-save">
+        <span id="save-label">Publicar</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="editor-grid">
+
+    <!-- SIDEBAR: metadata -->
+    <aside class="meta-panel">
+      <div class="meta-panel-title">Datos de la entrada</div>
+
+      <div class="field">
+        <label>Zona</label>
+        <select id="f-zone">
+          <option value="Desierto">🏜 Desierto</option>
+          <option value="Bosque">🌲 Bosque</option>
+          <option value="Montaña">🏔 Montaña</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Descripción de sección</label>
+        <input type="text" id="f-section" placeholder="New Mexico · CDT · Sección 01" />
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Días</label>
+          <input type="text" id="f-days" placeholder="4" />
+        </div>
+        <div class="field">
+          <label>Millas</label>
+          <input type="text" id="f-miles" placeholder="85,5" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Kilómetros</label>
+          <input type="text" id="f-km" placeholder="137,59" />
+        </div>
+        <div class="field">
+          <label>Coordenada</label>
+          <input type="text" id="f-coords" placeholder="31.3°N" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Cita de apertura (epígrafe)</label>
+        <textarea id="f-epigraph" rows="2" placeholder="«Sin sombra que comprar…»"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Fuente del epígrafe</label>
+        <input type="text" id="f-epigraph-src" placeholder="El desierto, día 1" />
+      </div>
+
+      <div class="field">
+        <label>Fecha de publicación</label>
+        <input type="text" id="f-date" placeholder="junio 3, 2026" />
+      </div>
+
+      <div class="field">
+        <label>URL foto de portada (tarjeta del blog)</label>
+        <input type="text" id="f-cover-url" placeholder="https://…" />
+      </div>
+
+      <div class="field">
+        <label>Autor</label>
+        <input type="text" id="f-author" value="Diego" placeholder="Diego" />
+      </div>
+    </aside>
+
+    <!-- MAIN: title + rich text body -->
+    <div class="editor-panel">
+
+      <input class="editor-title-field" type="text" id="f-title" placeholder="Título de la entrada…" />
+      <input class="editor-subtitle-field" type="text" id="f-subtitle" placeholder="Subtítulo en cursiva (opcional)…" />
+
+      <!-- Quill toolbar extras -->
+      <div class="extra-toolbar">
+        <span class="extra-toolbar-label">Insertar:</span>
+        <button class="btn btn-sm" id="btn-pull" title="Convierte la selección en cita destacada">Cita destacada</button>
+        <button class="btn btn-sm" id="btn-img-bleed" title="Imagen grande a todo ancho">Imagen grande</button>
+        <button class="btn btn-sm" id="btn-twocol" title="Dos fotos en columnas">Dos fotos</button>
+        <button class="btn btn-sm" id="btn-img-simple" title="Imagen normal con pie de foto">Imagen + pie</button>
+      </div>
+
+      <!-- Quill editor -->
+      <div id="quill-editor"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Confirm dialog (shared) -->
+<div class="overlay hidden" id="overlay">
+  <div class="dialog">
+    <h3 id="dialog-title">¿Eliminar entrada?</h3>
+    <p id="dialog-body">Esta acción no se puede deshacer.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-sm" id="dialog-cancel">Cancelar</button>
+      <button class="btn btn-sm btn-danger" id="dialog-confirm">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+<script>
+/* ================================================================
+   Admin — la sombra en el sendero
+   GitHub API-based CMS: create / edit / delete posts
+   ================================================================ */
+(function() {
+  'use strict';
+
+  // ── Config ──────────────────────────────────────────────────────
+  const OWNER  = 'albermoon';
+  const REPO   = 'lasombraenelsendero';
+  const BRANCH = 'main';
+  const DIR    = 'diario';
+
+  const ZONE_COLOR = { Desierto: '#b06a32', Bosque: '#5d7d40', Montaña: '#4f7286' };
+
+  // ── State ───────────────────────────────────────────────────────
+  let token       = localStorage.getItem('lse_admin_token') || '';
+  let editingPath = null;
+  let editingSha  = null;
+  let quill       = null;
+  let deleteCb    = null;
+
+  // ── DOM refs ────────────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const views = { login: $('view-login'), list: $('view-list'), editor: $('view-editor') };
+
+  function showView(name) {
+    Object.values(views).forEach(v => v.classList.add('hidden'));
+    views[name].classList.remove('hidden');
+  }
+
+  // ── GitHub API ──────────────────────────────────────────────────
+  async function api(method, path, body) {
+    const r = await fetch('https://api.github.com' + path, {
+      method,
+      headers: {
+        'Authorization': 'token ' + token,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.message || 'Error ' + r.status);
+    return data;
+  }
+
+  function encode(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function decode(b64) {
+    return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+  }
+
+  // ── Auth ────────────────────────────────────────────────────────
+  async function handleLogin() {
+    const t = $('input-token').value.trim();
+    if (!t) return;
+    setLoginLoading(true);
+    try {
+      const user = await fetch('https://api.github.com/user', {
+        headers: { 'Authorization': 'token ' + t }
+      }).then(r => r.json());
+      if (!user.login) throw new Error('Token inválido');
+      token = t;
+      localStorage.setItem('lse_admin_token', t);
+      showLoggedIn(user.login);
+      loadPostList();
+    } catch(e) {
+      $('login-error').textContent = 'Token inválido o sin permisos: ' + e.message;
+      $('login-error').classList.remove('hidden');
+    } finally {
+      setLoginLoading(false);
+    }
+  }
+
+  function showLoggedIn(username) {
+    $('user-badge').textContent = '@' + username;
+    $('user-badge').classList.remove('hidden');
+    $('btn-logout').classList.remove('hidden');
+  }
+
+  function handleLogout() {
+    token = '';
+    localStorage.removeItem('lse_admin_token');
+    $('user-badge').classList.add('hidden');
+    $('btn-logout').classList.add('hidden');
+    $('input-token').value = '';
+    $('login-error').classList.add('hidden');
+    showView('login');
+  }
+
+  function setLoginLoading(v) {
+    $('btn-login').disabled = v;
+    $('login-label').innerHTML = v ? '<span class="spinner"></span> Verificando…' : 'Entrar';
+  }
+
+  // ── Post list ───────────────────────────────────────────────────
+  async function loadPostList() {
+    showView('list');
+    const table = $('post-table');
+    table.innerHTML = '<div class="loading-state">Cargando entradas…</div>';
+
+    try {
+      const files = await api('GET', `/repos/${OWNER}/${REPO}/contents/${DIR}`);
+      const posts = files
+        .filter(f => f.name.endsWith('.html'))
+        .sort((a, b) => b.name.localeCompare(a.name));
+
+      if (!posts.length) {
+        table.innerHTML = '<div class="empty-state">Aún no hay entradas. ¡Crea la primera!</div>';
+        return;
+      }
+
+      // Load metadata for each post (in parallel, best-effort)
+      const rows = await Promise.all(posts.map(async f => {
+        let meta = { title: f.name.replace('.html',''), zone: 'Desierto', date: '', days: '' };
+        try {
+          const file = await api('GET', `/repos/${OWNER}/${REPO}/contents/${f.path}`);
+          const content = decode(file.content);
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(content, 'text/html');
+          const metaEl = doc.getElementById('post-meta');
+          if (metaEl) Object.assign(meta, JSON.parse(metaEl.textContent));
+        } catch(_) {}
+        return { file: f, meta };
+      }));
+
+      table.innerHTML = rows.map(({file, meta}) => {
+        const col = ZONE_COLOR[meta.zone] || '#b06a32';
+        const subtitle = meta.subtitle ? ` <em style="font-style:italic;font-weight:300"> — ${meta.subtitle}</em>` : '';
+        return `
+          <div class="post-row" data-path="${file.path}">
+            <div class="post-row-info">
+              <div class="post-row-title">
+                <span class="post-row-zone" style="background:${col}">${meta.zone}</span>
+                ${meta.title}${subtitle}
+              </div>
+              <div class="post-row-meta">${meta.date || ''}${meta.days ? ' · ' + meta.days + ' días' : ''}${meta.miles ? ' · ' + meta.miles + ' mi' : ''} &nbsp;·&nbsp; ${file.name}</div>
+            </div>
+            <div class="post-row-actions">
+              <button class="btn btn-sm btn-edit" data-path="${file.path}">Editar</button>
+              <button class="btn btn-sm btn-danger btn-delete" data-path="${file.path}">Eliminar</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      table.querySelectorAll('.btn-edit').forEach(b =>
+        b.addEventListener('click', () => openEditor(b.dataset.path)));
+      table.querySelectorAll('.btn-delete').forEach(b =>
+        b.addEventListener('click', () => confirmDelete(b.dataset.path)));
+
+    } catch(e) {
+      table.innerHTML = `<div class="loading-state" style="color:#c0392b">Error cargando: ${e.message}</div>`;
+    }
+  }
+
+  // ── Editor ──────────────────────────────────────────────────────
+  async function openEditor(path) {
+    editingPath = path || null;
+    editingSha  = null;
+    resetEditor();
+
+    if (path) {
+      $('editor-heading').innerHTML = 'Editando <em>entrada</em>';
+      setSaveLoading(true, 'Cargando…');
+      try {
+        const file = await api('GET', `/repos/${OWNER}/${REPO}/contents/${path}`);
+        const content = decode(file.content);
+        editingSha = file.sha;
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(content, 'text/html');
+
+        const metaEl = doc.getElementById('post-meta');
+        if (metaEl) fillForm(JSON.parse(metaEl.textContent));
+
+        const bodyEl = doc.querySelector('.body.col');
+        if (bodyEl) quill.clipboard.dangerouslyPasteHTML(0, bodyEl.innerHTML);
+
+      } catch(e) {
+        showToast('Error cargando: ' + e.message, true);
+        loadPostList(); return;
+      } finally {
+        setSaveLoading(false);
+      }
+    } else {
+      $('editor-heading').innerHTML = 'Nueva <em>entrada</em>';
+      $('f-date').value = new Date().toLocaleDateString('es-ES', {year:'numeric', month:'long', day:'numeric'});
+    }
+
+    showView('editor');
+    $('f-title').focus();
+  }
+
+  function resetEditor() {
+    ['f-title','f-subtitle','f-section','f-days','f-miles','f-km','f-coords',
+     'f-epigraph','f-epigraph-src','f-date','f-cover-url'].forEach(id => $(id).value = '');
+    $('f-zone').value = 'Desierto';
+    $('f-author').value = 'Diego';
+    if (quill) { quill.setContents([]); quill.root.innerHTML = '<p><br></p>'; }
+  }
+
+  function fillForm(meta) {
+    const map = {
+      'f-title': 'title', 'f-subtitle': 'subtitle', 'f-zone': 'zone',
+      'f-section': 'section', 'f-days': 'days', 'f-miles': 'miles',
+      'f-km': 'km', 'f-coords': 'coords', 'f-epigraph': 'epigraph',
+      'f-epigraph-src': 'epigraphSrc', 'f-date': 'date',
+      'f-cover-url': 'coverUrl', 'f-author': 'author'
+    };
+    for (const [id, key] of Object.entries(map)) {
+      if (meta[key] != null) $(id).value = meta[key];
+    }
+  }
+
+  // ── Save / Publish ──────────────────────────────────────────────
+  async function handleSave() {
+    const meta = collectMeta();
+    if (!meta.title.trim()) { showToast('El título es obligatorio.', true); return; }
+
+    const bodyHTML = quill.root.innerHTML;
+    const html     = generateHTML(meta, bodyHTML);
+    const filename = editingPath
+      ? editingPath.split('/').pop()
+      : slugify(meta.title) + '.html';
+    const path = DIR + '/' + filename;
+    const msg  = (editingPath ? 'Actualiza' : 'Publica') + ': ' + meta.title;
+
+    setSaveLoading(true, 'Publicando…');
+    try {
+      await api('PUT', `/repos/${OWNER}/${REPO}/contents/${path}`, {
+        message: msg,
+        content: encode(html),
+        branch: BRANCH,
+        ...(editingSha ? { sha: editingSha } : {})
+      });
+      showToast('✓ Publicado en GitHub');
+      setTimeout(loadPostList, 1200);
+    } catch(e) {
+      showToast('Error: ' + e.message, true);
+    } finally {
+      setSaveLoading(false);
+    }
+  }
+
+  function setSaveLoading(v, label) {
+    $('btn-save').disabled = v;
+    $('save-label').innerHTML = v
+      ? `<span class="spinner"></span> ${label || 'Publicando…'}`
+      : 'Publicar';
+  }
+
+  function collectMeta() {
+    return {
+      title: $('f-title').value.trim(),
+      subtitle: $('f-subtitle').value.trim(),
+      zone: $('f-zone').value,
+      section: $('f-section').value.trim(),
+      days: $('f-days').value.trim(),
+      miles: $('f-miles').value.trim(),
+      km: $('f-km').value.trim(),
+      coords: $('f-coords').value.trim(),
+      epigraph: $('f-epigraph').value.trim(),
+      epigraphSrc: $('f-epigraph-src').value.trim(),
+      date: $('f-date').value.trim(),
+      coverUrl: $('f-cover-url').value.trim(),
+      author: $('f-author').value.trim() || 'Diego'
+    };
+  }
+
+  function slugify(str) {
+    return str.toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  // ── Delete ──────────────────────────────────────────────────────
+  function confirmDelete(path) {
+    const name = path.split('/').pop();
+    $('dialog-title').textContent = '¿Eliminar "' + name + '"?';
+    $('dialog-body').textContent  = 'Esta acción borrará el archivo del repo y no se puede deshacer.';
+    $('overlay').classList.remove('hidden');
+    deleteCb = async () => {
+      $('overlay').classList.add('hidden');
+      try {
+        const file = await api('GET', `/repos/${OWNER}/${REPO}/contents/${path}`);
+        await api('DELETE', `/repos/${OWNER}/${REPO}/contents/${path}`, {
+          message: 'Elimina: ' + name,
+          sha: file.sha,
+          branch: BRANCH
+        });
+        showToast('Entrada eliminada');
+        loadPostList();
+      } catch(e) {
+        showToast('Error eliminando: ' + e.message, true);
+      }
+    };
+  }
+
+  // ── Rich text extras ────────────────────────────────────────────
+  function insertAtCursor(html) {
+    const range = quill.getSelection(true);
+    const idx   = range ? range.index + range.length : quill.getLength() - 1;
+    quill.insertText(idx, '\n');
+    quill.clipboard.dangerouslyPasteHTML(idx + 1, html);
+    quill.setSelection(quill.getLength());
+  }
+
+  function handlePullQuote() {
+    const range = quill.getSelection();
+    const text  = (range && range.length > 0)
+      ? quill.getText(range.index, range.length).trim()
+      : prompt('Texto de la cita destacada:');
+    if (!text) return;
+    if (range && range.length > 0) quill.deleteText(range.index, range.length);
+    insertAtCursor(`<p class="pull">${text}</p>`);
+  }
+
+  function handleInsertBleed() {
+    const url = prompt('URL de la imagen grande:');
+    if (!url) return;
+    const caption = prompt('Pie de foto (dejar vacío si no hay):') || '';
+    insertAtCursor(`<figure class="bleed-img">
+      <span class="ph r32"><img src="${url}" alt="" loading="lazy"/></span>
+      ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+    </figure>`);
+  }
+
+  function handleInsertTwocol() {
+    const url1 = prompt('URL de la primera foto:');
+    if (!url1) return;
+    const url2 = prompt('URL de la segunda foto:');
+    if (!url2) return;
+    insertAtCursor(`<div class="twocol">
+      <figure style="margin:0"><span class="ph r45"><img src="${url1}" alt="" loading="lazy"/></span></figure>
+      <figure style="margin:0"><span class="ph r45"><img src="${url2}" alt="" loading="lazy"/></span></figure>
+    </div>`);
+  }
+
+  function handleInsertSimpleImg() {
+    const url = prompt('URL de la imagen:');
+    if (!url) return;
+    const caption = prompt('Pie de foto (dejar vacío si no hay):') || '';
+    insertAtCursor(`<figure>
+      <span class="ph r32"><img src="${url}" alt="" loading="lazy"/></span>
+      ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+    </figure>`);
+  }
+
+  // ── HTML template ───────────────────────────────────────────────
+  function generateHTML(meta, bodyHTML) {
+    const col = ZONE_COLOR[meta.zone] || '#b06a32';
+    const titleHTML = meta.subtitle
+      ? `${escH(meta.title)} <em>${escH(meta.subtitle)}</em>`
+      : escH(meta.title);
+
+    const epigraphBlock = meta.epigraph ? `
+      <p class="epigraph">«${escH(meta.epigraph)}»${meta.epigraphSrc
+        ? `<span class="src">${escH(meta.epigraphSrc)}</span>` : ''}</p>` : '';
+
+    const factsBlock = (meta.days || meta.miles || meta.km || meta.coords) ? `
+      <div class="facts">
+        ${meta.days    ? `<div><div class="n">${escH(meta.days)}</div><div class="l">días</div></div>` : ''}
+        ${meta.miles   ? `<div><div class="n">${escH(meta.miles)}</div><div class="l">millas</div></div>` : ''}
+        ${meta.km      ? `<div><div class="n">${escH(meta.km)}</div><div class="l">kilómetros</div></div>` : ''}
+        ${meta.coords  ? `<div><div class="n">${escH(meta.coords)}</div><div class="l">coordenada sur</div></div>` : ''}
+      </div>` : '';
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${escH(meta.title)} — la sombra en el sendero</title>
+<script type="application/json" id="post-meta">${JSON.stringify(meta)}<\/script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --serif:"Spectral",Georgia,serif;
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --paper:#faf9f5;--ink:#221d16;--ink-2:#6a6052;--accent:${col};
+    --line:rgba(34,29,22,.16);--panel:#f1ede4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--serif);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:var(--accent);color:var(--paper);}
+  a{color:inherit;}
+  .sun{position:fixed;top:8%;right:9%;width:clamp(70px,9vw,120px);aspect-ratio:1;border-radius:50%;z-index:0;
+    background:radial-gradient(circle at 50% 50%,#fff7e6 0%,#ffdf9e 44%,rgba(255,223,158,0) 72%);}
+  .dunes{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:0;pointer-events:none;}
+  .dunes svg{position:absolute;inset:0;width:100%;height:100%;}
+  .dunes path{fill:var(--ink);opacity:.07;}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:15px clamp(18px,4vw,44px);border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--paper) 84%,transparent);backdrop-filter:blur(10px);}
+  .brand{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;text-decoration:none;white-space:nowrap;}
+  .brand b{font-style:normal;font-weight:600;}
+  .back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);opacity:.7;display:flex;align-items:center;gap:8px;transition:opacity .3s;}
+  .back:hover{opacity:1;}
+  .wrap{position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:128px clamp(20px,5vw,56px) 60px;}
+  .col{max-width:104ch;margin:0 auto;}
+  .eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-2);margin-bottom:22px;}
+  .zone{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+    background:var(--accent);padding:5px 11px;border-radius:999px;}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.6vw,62px);line-height:1.04;
+    letter-spacing:-.015em;margin-bottom:26px;text-wrap:balance;}
+  h1 em{font-style:italic;color:var(--accent);}
+  .facts{display:flex;flex-wrap:wrap;gap:0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .facts div{flex:1;min-width:120px;padding:16px 4px 16px 0;}
+  .facts .n{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1;}
+  .facts .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:7px;}
+  .epigraph{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.4vw,27px);
+    line-height:1.4;color:var(--ink);text-align:center;margin:8px auto 48px;max-width:30ch;text-wrap:balance;}
+  .epigraph .src{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);margin-top:18px;}
+  .body p{font-size:clamp(16.5px,1.5vw,19px);line-height:1.74;color:var(--ink);margin-bottom:24px;}
+  .body p:first-of-type::first-letter{font-family:var(--serif);font-weight:500;float:left;font-size:4.1em;
+    line-height:.82;padding:6px 12px 0 0;color:var(--accent);}
+  .pull{border-left:2px solid var(--accent);padding-left:24px;font-family:var(--serif);font-weight:300;
+    font-style:italic;font-size:clamp(22px,3vw,36px);line-height:1.2;color:var(--accent);margin:50px 0;text-wrap:balance;}
+  figure{margin:42px 0;}
+  figure.bleed-img{max-width:1100px;margin-left:50%;transform:translateX(-50%);width:92vw;}
+  .ph{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);display:block;}
+  .ph img{display:block;width:100%;height:100%;object-fit:cover;}
+  .ph.r32{aspect-ratio:3/2;}.ph.r45{aspect-ratio:4/5;}.ph.r11{aspect-ratio:1;}
+  .ph .tag{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+    color:var(--ink-2);background:var(--paper);padding:3px 8px;border:1px solid var(--line);border-radius:4px;}
+  figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink-2);margin-top:10px;text-align:center;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:42px 0;}
+  @media(max-width:560px){.twocol{grid-template-columns:1fr;}}
+  .gallery{margin:54px 0 0;}
+  .gallery h2{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+    border-top:1.5px solid var(--ink);padding-top:14px;margin-bottom:20px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);}}
+  .entryfoot{max-width:104ch;margin:64px auto 0;border-top:1px solid var(--line);padding-top:26px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;}
+  .entryfoot .nav{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);opacity:.75;transition:opacity .3s;}
+  .entryfoot .nav:hover{opacity:1;color:var(--accent);}
+  .entryfoot .sig{font-family:var(--serif);font-style:italic;color:var(--ink-2);}
+  .date{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase;}
+</style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="sun"></div>
+  <div class="dunes"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0,300 L0,210 C200,170 360,230 520,200 C700,166 840,232 1020,198 C1210,164 1330,210 1440,194 L1440,300Z"/></svg></div>
+
+  <header class="topbar">
+    <a class="brand" href="../La sombra en el sendero.html">la sombra <b>en el sendero</b></a>
+    <a class="back" href="../La sombra en el sendero.html#diario">← Volver al diario</a>
+  </header>
+
+  <article class="wrap">
+    <div class="col">
+      <div class="eyebrow"><span class="zone">${escH(meta.zone)}</span>${meta.section ? ' ' + escH(meta.section) : ''}</div>
+      <h1>${titleHTML}</h1>
+      ${factsBlock}
+      ${epigraphBlock}
+    </div>
+    <div class="body col">
+      ${bodyHTML}
+    </div>
+    <div class="entryfoot">
+      <a class="nav" href="#">← Entrada anterior</a>
+      <span class="date">${escH(meta.date)}${meta.author ? ' · ©' + escH(meta.author) : ''}</span>
+      <a class="nav" href="../La sombra en el sendero.html#diario">Diario →</a>
+    </div>
+  </article>
+
+<script>
+  const prog=document.getElementById('progress');
+  function onScroll(){const max=document.body.scrollHeight-window.innerHeight;prog.style.width=(max>0?(window.scrollY/max*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function escH(str) {
+    return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Toast ────────────────────────────────────────────────────────
+  function showToast(msg, error) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (error ? ' error' : '');
+    setTimeout(() => t.className = 'toast', 3000);
+  }
+
+  // ── Init ─────────────────────────────────────────────────────────
+  window.addEventListener('DOMContentLoaded', () => {
+
+    // Init Quill
+    quill = new Quill('#quill-editor', {
+      theme: 'snow',
+      modules: {
+        toolbar: [
+          ['bold', 'italic', 'underline'],
+          [{ header: 2 }, { header: 3 }],
+          ['blockquote', { list: 'ordered' }, { list: 'bullet' }],
+          ['link', 'image'],
+          ['clean']
+        ]
+      }
+    });
+
+    // Override image handler: URL instead of upload
+    quill.getModule('toolbar').addHandler('image', () => {
+      const url = prompt('URL de la imagen:');
+      if (!url) return;
+      const range = quill.getSelection(true);
+      quill.insertEmbed(range.index, 'image', url);
+    });
+
+    // Buttons
+    $('btn-login').addEventListener('click', handleLogin);
+    $('input-token').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    $('btn-logout').addEventListener('click', handleLogout);
+    $('btn-new').addEventListener('click', () => openEditor(null));
+    $('btn-cancel').addEventListener('click', loadPostList);
+    $('btn-save').addEventListener('click', handleSave);
+    $('btn-pull').addEventListener('click', handlePullQuote);
+    $('btn-img-bleed').addEventListener('click', handleInsertBleed);
+    $('btn-twocol').addEventListener('click', handleInsertTwocol);
+    $('btn-img-simple').addEventListener('click', handleInsertSimpleImg);
+
+    // Confirm dialog
+    $('dialog-confirm').addEventListener('click', () => { if (deleteCb) deleteCb(); deleteCb = null; });
+    $('dialog-cancel').addEventListener('click', () => { $('overlay').classList.add('hidden'); deleteCb = null; });
+    $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) { $('overlay').classList.add('hidden'); deleteCb = null; } });
+
+    // Already logged in?
+    if (token) {
+      fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token } })
+        .then(r => r.json())
+        .then(user => {
+          if (user.login) { showLoggedIn(user.login); loadPostList(); }
+          else { localStorage.removeItem('lse_admin_token'); token = ''; showView('login'); }
+        })
+        .catch(() => showView('login'));
+    } else {
+      showView('login');
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
