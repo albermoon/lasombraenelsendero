@@ -217,20 +217,49 @@ body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-f
 <!-- ══ LOGIN VIEW ══ -->
 <div id="view-login">
   <div class="login-card">
-    <h2>Accede al <em>panel</em></h2>
-    <p>Introduce tu Personal Access Token de GitHub con permiso <code>repo</code> para gestionar las entradas del blog.</p>
-    <div class="field">
-      <label>GitHub Token</label>
-      <input type="password" id="input-token" placeholder="ghp_…" autocomplete="off" />
+
+    <!-- Modo login: contraseña -->
+    <div id="login-mode">
+      <h2>Accede al <em>panel</em></h2>
+      <p>Introduce tu contraseña para entrar al diario.</p>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="input-password" placeholder="Tu contraseña…" autocomplete="current-password" />
+      </div>
+      <button class="btn btn-accent" id="btn-login" style="width:100%;justify-content:center">
+        <span id="login-label">Entrar</span>
+      </button>
+      <div class="error-inline hidden" id="login-error"></div>
+      <p class="login-help" style="margin-top:18px">
+        <a href="#" id="link-reconfigure">¿Cambiar contraseña o token?</a>
+      </p>
     </div>
-    <button class="btn btn-accent" id="btn-login" style="width:100%;justify-content:center">
-      <span id="login-label">Entrar</span>
-    </button>
-    <div class="error-inline hidden" id="login-error"></div>
-    <p class="login-help">
-      No tienes token aún? → <a href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noopener">Crear en GitHub</a><br>
-      Marca el permiso <strong>repo</strong> y cópialo aquí.
-    </p>
+
+    <!-- Modo setup: primera vez o reconfigurar -->
+    <div id="setup-mode" class="hidden">
+      <h2>Configurar <em>acceso</em></h2>
+      <p>Solo necesitas hacer esto una vez. El token se cifra con tu contraseña y queda guardado en este navegador — no vuelves a verlo.</p>
+      <div class="field">
+        <label>GitHub Token (permiso <code>repo</code>)</label>
+        <input type="password" id="setup-token" placeholder="ghp_…" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Elige una contraseña</label>
+        <input type="password" id="setup-password" placeholder="Tu contraseña…" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label>Repite la contraseña</label>
+        <input type="password" id="setup-password2" placeholder="Repite…" autocomplete="new-password" />
+      </div>
+      <button class="btn btn-accent" id="btn-setup" style="width:100%;justify-content:center">
+        <span id="setup-label">Cifrar y guardar</span>
+      </button>
+      <div class="error-inline hidden" id="setup-error"></div>
+      <p class="login-help" style="margin-top:14px">
+        No tienes token? → <a href="https://github.com/settings/tokens/new?scopes=repo" target="_blank" rel="noopener">Crear en GitHub</a> · marca <strong>repo</strong>
+      </p>
+    </div>
+
   </div>
 </div>
 
@@ -418,25 +447,98 @@ body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-f
     return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
   }
 
+  // ── Crypto (AES-256-GCM + PBKDF2) ──────────────────────────────
+  async function deriveKey(password) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']
+    );
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: enc.encode('lasombra-sendero-v1'), iterations: 200000, hash: 'SHA-256' },
+      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+    );
+  }
+
+  async function encryptToken(rawToken, password) {
+    const key = await deriveKey(password);
+    const iv  = crypto.getRandomValues(new Uint8Array(12));
+    const enc = new TextEncoder();
+    const buf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(rawToken));
+    return btoa(String.fromCharCode(...iv)) + '.' + btoa(String.fromCharCode(...new Uint8Array(buf)));
+  }
+
+  async function decryptToken(encrypted, password) {
+    const [ivB64, dataB64] = encrypted.split('.');
+    const iv   = Uint8Array.from(atob(ivB64),   c => c.charCodeAt(0));
+    const data = Uint8Array.from(atob(dataB64),  c => c.charCodeAt(0));
+    const key  = await deriveKey(password);
+    const buf  = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+    return new TextDecoder().decode(buf);
+  }
+
   // ── Auth ────────────────────────────────────────────────────────
+  function showLoginMode() {
+    $('login-mode').classList.remove('hidden');
+    $('setup-mode').classList.add('hidden');
+  }
+  function showSetupMode() {
+    $('setup-mode').classList.remove('hidden');
+    $('login-mode').classList.add('hidden');
+  }
+
   async function handleLogin() {
-    const t = $('input-token').value.trim();
-    if (!t) return;
+    const pwd = $('input-password').value;
+    if (!pwd) return;
+    const encrypted = localStorage.getItem('lse_admin_encrypted');
+    if (!encrypted) { showSetupMode(); return; }
     setLoginLoading(true);
+    $('login-error').classList.add('hidden');
     try {
+      token = await decryptToken(encrypted, pwd);
       const user = await fetch('https://api.github.com/user', {
-        headers: { 'Authorization': 'token ' + t }
+        headers: { 'Authorization': 'token ' + token }
       }).then(r => r.json());
-      if (!user.login) throw new Error('Token inválido');
-      token = t;
-      localStorage.setItem('lse_admin_token', t);
+      if (!user.login) throw new Error('Token descifrado inválido');
       showLoggedIn(user.login);
       loadPostList();
     } catch(e) {
-      $('login-error').textContent = 'Token inválido o sin permisos: ' + e.message;
+      token = '';
+      $('login-error').textContent = e.name === 'OperationError'
+        ? 'Contraseña incorrecta.'
+        : 'Error: ' + e.message;
       $('login-error').classList.remove('hidden');
     } finally {
       setLoginLoading(false);
+    }
+  }
+
+  async function handleSetup() {
+    const rawToken = $('setup-token').value.trim();
+    const pwd      = $('setup-password').value;
+    const pwd2     = $('setup-password2').value;
+    $('setup-error').classList.add('hidden');
+    if (!rawToken || !pwd) return;
+    if (pwd !== pwd2) {
+      $('setup-error').textContent = 'Las contraseñas no coinciden.';
+      $('setup-error').classList.remove('hidden');
+      return;
+    }
+    setSetupLoading(true);
+    try {
+      const user = await fetch('https://api.github.com/user', {
+        headers: { 'Authorization': 'token ' + rawToken }
+      }).then(r => r.json());
+      if (!user.login) throw new Error('Token inválido o sin permisos repo');
+      const encrypted = await encryptToken(rawToken, pwd);
+      localStorage.setItem('lse_admin_encrypted', encrypted);
+      token = rawToken;
+      showLoggedIn(user.login);
+      loadPostList();
+    } catch(e) {
+      $('setup-error').textContent = 'Error: ' + e.message;
+      $('setup-error').classList.remove('hidden');
+    } finally {
+      setSetupLoading(false);
     }
   }
 
@@ -448,17 +550,21 @@ body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-f
 
   function handleLogout() {
     token = '';
-    localStorage.removeItem('lse_admin_token');
     $('user-badge').classList.add('hidden');
     $('btn-logout').classList.add('hidden');
-    $('input-token').value = '';
+    $('input-password').value = '';
     $('login-error').classList.add('hidden');
+    showLoginMode();
     showView('login');
   }
 
   function setLoginLoading(v) {
     $('btn-login').disabled = v;
-    $('login-label').innerHTML = v ? '<span class="spinner"></span> Verificando…' : 'Entrar';
+    $('login-label').innerHTML = v ? '<span class="spinner"></span> Descifrado…' : 'Entrar';
+  }
+  function setSetupLoading(v) {
+    $('btn-setup').disabled = v;
+    $('setup-label').innerHTML = v ? '<span class="spinner"></span> Cifrando…' : 'Cifrar y guardar';
   }
 
   // ── Post list ───────────────────────────────────────────────────
@@ -891,7 +997,10 @@ body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-f
 
     // Buttons
     $('btn-login').addEventListener('click', handleLogin);
-    $('input-token').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    $('input-password').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    $('btn-setup').addEventListener('click', handleSetup);
+    $('setup-password2').addEventListener('keydown', e => { if (e.key === 'Enter') handleSetup(); });
+    $('link-reconfigure').addEventListener('click', e => { e.preventDefault(); showSetupMode(); });
     $('btn-logout').addEventListener('click', handleLogout);
     $('btn-new').addEventListener('click', () => openEditor(null));
     $('btn-cancel').addEventListener('click', loadPostList);
@@ -906,18 +1015,13 @@ body { font-family: var(--sans); color: var(--ink); min-height: 100vh; -webkit-f
     $('dialog-cancel').addEventListener('click', () => { $('overlay').classList.add('hidden'); deleteCb = null; });
     $('overlay').addEventListener('click', e => { if (e.target === $('overlay')) { $('overlay').classList.add('hidden'); deleteCb = null; } });
 
-    // Already logged in?
-    if (token) {
-      fetch('https://api.github.com/user', { headers: { 'Authorization': 'token ' + token } })
-        .then(r => r.json())
-        .then(user => {
-          if (user.login) { showLoggedIn(user.login); loadPostList(); }
-          else { localStorage.removeItem('lse_admin_token'); token = ''; showView('login'); }
-        })
-        .catch(() => showView('login'));
+    // Init: ¿hay token cifrado?
+    if (localStorage.getItem('lse_admin_encrypted')) {
+      showLoginMode();
     } else {
-      showView('login');
+      showSetupMode();
     }
+    showView('login');
   });
 
 })();
